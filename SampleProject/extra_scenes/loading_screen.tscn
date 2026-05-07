@@ -1,0 +1,2104 @@
+[gd_scene format=3 uid="uid://bjjk4mm7bkkd5"]
+
+[ext_resource type="Texture2D" uid="uid://c6oahkcwklotc" path="res://assets/sprites/HUD/Loading/Background.png" id="1_mwlu3"]
+[ext_resource type="Script" uid="uid://1l10ts0ijq8y" path="res://SampleProject/extra_scenes/loading_screen.gd" id="1_s3fxy"]
+[ext_resource type="Script" uid="uid://bddkq1msrwogs" path="res://SampleProject/extra_scenes/main_menu.gd" id="1_xe1my"]
+[ext_resource type="PackedScene" uid="uid://c3xqaietfgs7l" path="res://SampleProject/Game.tscn" id="2_014f2"]
+[ext_resource type="Texture2D" uid="uid://kh67q8mxxd1y" path="res://assets/sprites/HUD/Loading/AnimatedBackground.png" id="2_asjfv"]
+[ext_resource type="FontFile" uid="uid://chxn05h5dsxi2" path="res://assets/sprites/Font/OldLondon.ttf" id="3_vdkpo"]
+[ext_resource type="Texture2D" uid="uid://c08sind7c7n8c" path="res://assets/sprites/HUD/Faces/Hector/HalfBody.png" id="4_tmset"]
+[ext_resource type="FontFile" uid="uid://bkqeydh4cq86s" path="res://assets/sprites/Font/McMillen.ttf" id="5_p2lme"]
+[ext_resource type="Texture2D" uid="uid://p30gqbuy6e5q" path="res://assets/sprites/HUD/Containers/DialogueBox/Crop.png" id="6_kqwro"]
+[ext_resource type="Texture2D" uid="uid://dmxxcbkoktm32" path="res://assets/sprites/HUD/Containers/DialogueBox/Crop3.png" id="7_dh6wh"]
+[ext_resource type="FontFile" uid="uid://crx7ffu3a78bi" path="res://assets/sprites/Font/SotNMonospace.ttf" id="8_r6g7u"]
+[ext_resource type="Script" uid="uid://db2g34ep3sicd" path="res://SampleProject/Scripts/System/menu_sounds.gd" id="11_hjquy"]
+[ext_resource type="Script" uid="uid://c8movixc3pc7b" path="res://SampleProject/Scripts/AudioLibrary.gd" id="12_m3njh"]
+[ext_resource type="Script" uid="uid://o0uxsdxy5fxd" path="res://SampleProject/Scripts/soundEffect.gd" id="13_p7mob"]
+[ext_resource type="AudioStream" uid="uid://d0e646nkdhatc" path="res://assets/sounds/Menu/Confirm.wav" id="14_0k4y4"]
+[ext_resource type="AudioStream" uid="uid://ciixnwaj2l7s7" path="res://assets/sounds/Menu/Cursor.wav" id="14_aoirl"]
+[ext_resource type="AudioStream" uid="uid://8ki0ee60uegc" path="res://assets/sounds/Menu/Denied.MP3" id="15_mnm0v"]
+[ext_resource type="Texture2D" uid="uid://cx1wxmu3nscdw" path="res://assets/images/PerfectGuard.png" id="16_4u8m3"]
+[ext_resource type="Script" uid="uid://buusu2etg8ti7" path="res://SampleProject/extra_scenes/difficulty_selection.gd" id="16_5m78a"]
+[ext_resource type="Texture2D" uid="uid://b710o80vdsjf" path="res://assets/images/SimplifiedDiff.png" id="17_dllg5"]
+[ext_resource type="AudioStream" uid="uid://bk3yytbku0xg2" path="res://assets/sounds/Menu/PopUp.MP3" id="17_ly2eu"]
+[ext_resource type="Texture2D" uid="uid://c66ba83c33aie" path="res://assets/images/StandardDiff.png" id="18_88xfl"]
+[ext_resource type="PackedScene" uid="uid://b1tuyan1lk1t" path="res://SampleProject/extra_scenes/intro.tscn" id="18_kdr6d"]
+[ext_resource type="AudioStream" uid="uid://chygwmoaucxte" path="res://assets/music/Requiem.ogg" id="18_xww6q"]
+[ext_resource type="Texture2D" uid="uid://klewsw4qctn5" path="res://assets/sprites/HUD/NameEntry/NameBox.png" id="19_1mkjf"]
+[ext_resource type="Script" uid="uid://djicgpabvwmjf" path="res://SampleProject/extra_scenes/name_entry.gd" id="19_ofy3n"]
+[ext_resource type="Texture2D" uid="uid://c2igujqj4dloe" path="res://assets/sprites/HUD/NameEntry/LetterBox.png" id="20_rsd5m"]
+[ext_resource type="Script" uid="uid://cn2gunra8sl6a" path="res://SampleProject/extra_scenes/LetterBox.gd" id="21_oeuxb"]
+[ext_resource type="Texture2D" uid="uid://d68ptw53k0mr" path="res://assets/sprites/HUD/NameEntry/Cursor.png" id="22_7brg1"]
+[ext_resource type="AudioStream" uid="uid://djntod7cvws4p" path="res://assets/sounds/Effects/Miscellaneous/NameChosen.MP3" id="29_rxu2w"]
+
+[sub_resource type="Gradient" id="Gradient_ippbr"]
+offsets = PackedFloat32Array(0, 0.776)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.956863)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1i321"]
+gradient = SubResource("Gradient_ippbr")
+width = 512
+height = 512
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Animation" id="Animation_kdq1a"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_81ofm"]
+resource_name = "background"
+length = 3.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackgroundNodes/Animation:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 0.366021),
+"update": 0,
+"values": [Vector2(-50, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2crau"]
+_data = {
+&"RESET": SubResource("Animation_kdq1a"),
+&"background": SubResource("Animation_81ofm")
+}
+
+[sub_resource type="Animation" id="Animation_i628r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(36, -120)]
+}
+
+[sub_resource type="Animation" id="Animation_jqq2s"]
+resource_name = "background"
+length = 4.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 0.366021),
+"update": 0,
+"values": [Vector2(-36, -20), Vector2(-36, -60)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j38d8"]
+_data = {
+&"RESET": SubResource("Animation_i628r"),
+&"background": SubResource("Animation_jqq2s")
+}
+
+[sub_resource type="Animation" id="Animation_6403w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-206, -120)]
+}
+
+[sub_resource type="Animation" id="Animation_asb1n"]
+resource_name = "background"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-206, -70), Vector2(-156, -120), Vector2(-106, -70), Vector2(-156, -20)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqp6o"]
+_data = {
+&"RESET": SubResource("Animation_6403w"),
+&"background": SubResource("Animation_asb1n")
+}
+
+[sub_resource type="Animation" id="Animation_ilct6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DescriptionPanel:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(836, 106)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DescriptionPanel:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Description:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(836, 298)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PanelContainer:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PanelContainer/ScrollContainer:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("..:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4tgns"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.366667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DescriptionPanel:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.233333, 0.533333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(836, 16), Vector2(836, 106)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DescriptionPanel:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.333333, 0.666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Description:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.466667, 0.733333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PanelContainer:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(836, 16), Vector2(836, 298)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PanelContainer/ScrollContainer:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.533333, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PanelContainer:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.3, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_qkv4d"]
+resource_name = "disappear"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"startGame"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y02sj"]
+resource_name = "disappear_to_title"
+length = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"titleScreen"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4ww74"]
+_data = {
+&"RESET": SubResource("Animation_ilct6"),
+&"appear": SubResource("Animation_4tgns"),
+&"disappear": SubResource("Animation_qkv4d"),
+&"disappear_to_title": SubResource("Animation_y02sj")
+}
+
+[sub_resource type="Theme" id="Theme_a85sy"]
+default_font = ExtResource("3_vdkpo")
+default_font_size = 48
+
+[sub_resource type="Gradient" id="Gradient_ffcim"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.706391, 0.761794, 0.819929, 1, 0.888787, 0.862144, 0.861713, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vke4q"]
+gradient = SubResource("Gradient_ffcim")
+width = 560
+height = 48
+fill_from = Vector2(0.0318471, 0.22293)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vwt7n"]
+content_margin_top = 50.0
+texture = ExtResource("6_kqwro")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vndpk"]
+atlas = ExtResource("4_tmset")
+region = Rect2(100, 0, 360, 280)
+
+[sub_resource type="Theme" id="Theme_su86r"]
+default_font = ExtResource("5_p2lme")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_l45mb"]
+default_font = ExtResource("3_vdkpo")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_v2jve"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.706391, 0.761794, 0.819929, 1, 0.888787, 0.862144, 0.861713, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_huhwp"]
+gradient = SubResource("Gradient_v2jve")
+width = 280
+height = 48
+fill_to = Vector2(0, 0.761677)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4cy5i"]
+texture = ExtResource("7_dh6wh")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(1, 1, 1, 0.533333)
+
+[sub_resource type="Theme" id="Theme_p3wiw"]
+default_font = ExtResource("5_p2lme")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_gekwv"]
+default_font = ExtResource("8_r6g7u")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_qqicx"]
+default_font = ExtResource("5_p2lme")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ulvd8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0vcxc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y4127"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dt47o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fv73t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ffr4x"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycy3a"]
+texture = ExtResource("19_1mkjf")
+texture_margin_left = 70.0
+texture_margin_top = 20.0
+texture_margin_right = 70.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7a7m0"]
+texture = ExtResource("20_rsd5m")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="Animation" id="Animation_m3og2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1.5, 1.5, 1.5, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_sslbb"]
+resource_name = "shine"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.533333, 0.733333, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1.5, 1.5, 1.5, 1), Color(1.5, 1.5, 1.5, 1), Color(2, 2, 2, 1), Color(1.5, 1.5, 1.5, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dn8ty"]
+_data = {
+&"RESET": SubResource("Animation_m3og2"),
+&"shine": SubResource("Animation_sslbb")
+}
+
+[sub_resource type="Animation" id="Animation_rw5cx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Name:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Name:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(226, 80)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Name:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:process_mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../DifficultySelection:process_mode")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_wsgyf"]
+resource_name = "confirm"
+length = 1.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Name:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.6, 1.26667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Name:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6, 1.26667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(226, 80), Vector2(126, 64)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Name:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6, 1.26667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.670588, 0, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.5, 1.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:process_mode")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../DifficultySelection:process_mode")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.8),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MenuSounds")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["name"],
+"method": &"play_sound_effect_from_library"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_mhc4c"]
+resource_name = "disappear_to_title"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333302),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"titleScreen"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_56nmj"]
+_data = {
+&"RESET": SubResource("Animation_rw5cx"),
+&"confirm": SubResource("Animation_wsgyf"),
+&"disappear_to_title": SubResource("Animation_mhc4c")
+}
+
+[sub_resource type="Theme" id="Theme_jtuxx"]
+default_font = ExtResource("5_p2lme")
+default_font_size = 32
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lbnb0"]
+load_path = "res://.godot/imported/Crop.png-e70a332c313b70d2c8db39a0e528fc0f.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c5jnq"]
+content_margin_top = 20.0
+texture = SubResource("CompressedTexture2D_lbnb0")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nf3ri"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_80qg0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sdm6v"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h40w8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ehav"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v1tby"]
+
+[sub_resource type="Animation" id="Animation_if2xp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_c7sfr"]
+resource_name = "ask_confirm"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6f5xd"]
+_data = {
+&"RESET": SubResource("Animation_if2xp"),
+&"ask_confirm": SubResource("Animation_c7sfr")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ywgbj"]
+content_margin_top = 20.0
+texture = ExtResource("7_dh6wh")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="Animation" id="Animation_7f2t7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DifficultyPanel/LabelAndButtons:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DifficultyPanel:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xo6fx"]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DifficultyPanel/LabelAndButtons:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.333333, 0.766667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DifficultyPanel:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DifficultyPanel/LabelAndButtons/HBoxContainer/DifficultyOptions/Options/Standard")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"grab_focus"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_sqbq2"]
+resource_name = "vanish"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DifficultyPanel/LabelAndButtons:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DifficultyPanel:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.233333, 0.633333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.7, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"startGame"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_30bmj"]
+_data = {
+&"RESET": SubResource("Animation_7f2t7"),
+&"appear": SubResource("Animation_xo6fx"),
+&"vanish": SubResource("Animation_sqbq2")
+}
+
+[sub_resource type="Resource" id="Resource_yp8es"]
+script = ExtResource("13_p7mob")
+Tag = "confirm"
+stream = ExtResource("14_0k4y4")
+
+[sub_resource type="Resource" id="Resource_hc3gt"]
+script = ExtResource("13_p7mob")
+Tag = "denied"
+stream = ExtResource("15_mnm0v")
+
+[sub_resource type="Resource" id="Resource_ft51b"]
+script = ExtResource("13_p7mob")
+Tag = "cursor"
+stream = ExtResource("14_aoirl")
+
+[sub_resource type="Resource" id="Resource_bvuwu"]
+script = ExtResource("13_p7mob")
+Tag = "popup"
+stream = ExtResource("17_ly2eu")
+
+[sub_resource type="Resource" id="Resource_pf4ae"]
+script = ExtResource("13_p7mob")
+Tag = "name"
+stream = ExtResource("29_rxu2w")
+
+[sub_resource type="Resource" id="Resource_gqarj"]
+script = ExtResource("12_m3njh")
+sound_effects = Array[ExtResource("13_p7mob")]([SubResource("Resource_yp8es"), SubResource("Resource_hc3gt"), SubResource("Resource_ft51b"), SubResource("Resource_bvuwu"), SubResource("Resource_pf4ae")])
+
+[sub_resource type="Resource" id="Resource_o54hk"]
+script = ExtResource("13_p7mob")
+Tag = "requiem"
+stream = ExtResource("18_xww6q")
+
+[sub_resource type="Resource" id="Resource_wkgca"]
+script = ExtResource("12_m3njh")
+sound_effects = Array[ExtResource("13_p7mob")]([SubResource("Resource_o54hk")])
+
+[sub_resource type="Animation" id="Animation_itl8p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8obd3"]
+resource_name = "appear"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MusicPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["requiem"],
+"method": &"play_sound_effect_from_library"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5gmm4"]
+_data = {
+&"RESET": SubResource("Animation_itl8p"),
+&"appear": SubResource("Animation_8obd3")
+}
+
+[node name="MainMenu" type="Control" unique_id=1648363818 node_paths=PackedStringArray("loading_screen", "name_entry_screen")]
+process_mode = 3
+modulate = Color(0, 0, 0, 1)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xe1my")
+loading_screen = NodePath("LoadingScreen")
+name_entry_screen = NodePath("NameEntry")
+
+[node name="BackgroundNodes" type="Control" parent="." unique_id=444545254]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Background" type="TextureRect" parent="BackgroundNodes" unique_id=653367549]
+clip_children = 2
+layout_mode = 0
+offset_right = 864.0
+offset_bottom = 564.0
+texture = ExtResource("1_mwlu3")
+
+[node name="Gradient" type="TextureRect" parent="BackgroundNodes/Background" unique_id=1272587664]
+layout_mode = 0
+offset_right = 864.0
+offset_bottom = 564.0
+texture = SubResource("GradientTexture2D_1i321")
+
+[node name="Animation" type="Control" parent="BackgroundNodes" unique_id=2097065896]
+modulate = Color(1, 1, 1, 0.054902)
+anchors_preset = 0
+offset_left = -35.1892
+offset_right = 4.81081
+offset_bottom = 40.0
+scale = Vector2(1.5, 1)
+
+[node name="Water" type="TextureRect" parent="BackgroundNodes/Animation" unique_id=2101913974]
+texture_repeat = 2
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 640.0
+texture = ExtResource("2_asjfv")
+stretch_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BackgroundNodes/Animation" unique_id=1871794075]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_2crau")
+autoplay = &"background"
+
+[node name="Animation2" type="Control" parent="BackgroundNodes" unique_id=707714151]
+modulate = Color(1, 1, 1, 0.054902)
+anchors_preset = 0
+offset_left = 36.0
+offset_top = -120.0
+offset_right = 76.0
+offset_bottom = -80.0
+scale = Vector2(1.5, 1)
+
+[node name="Water" type="TextureRect" parent="BackgroundNodes/Animation2" unique_id=401185494]
+texture_repeat = 2
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 640.0
+texture = ExtResource("2_asjfv")
+stretch_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BackgroundNodes/Animation2" unique_id=1381523029]
+libraries/ = SubResource("AnimationLibrary_j38d8")
+autoplay = &"background"
+
+[node name="Animation3" type="Control" parent="BackgroundNodes" unique_id=1913556429]
+modulate = Color(1, 1, 1, 0.054902)
+anchors_preset = 0
+offset_left = -206.0
+offset_top = -120.0
+offset_right = -166.0
+offset_bottom = -80.0
+scale = Vector2(1.5, 1)
+
+[node name="Water" type="TextureRect" parent="BackgroundNodes/Animation3" unique_id=1138422735]
+texture_repeat = 2
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 640.0
+texture = ExtResource("2_asjfv")
+stretch_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BackgroundNodes/Animation3" unique_id=836237176]
+libraries/ = SubResource("AnimationLibrary_hqp6o")
+autoplay = &"background"
+
+[node name="LoadingScreen" type="Control" parent="." unique_id=1445313663 node_paths=PackedStringArray("save_slots", "displayed_slot_data", "animation", "sound", "file_HP", "file_LV", "file_GOLD", "file_playtime", "file_map_completion", "file_current_stage", "file_character", "file_name")]
+process_mode = 4
+modulate = Color(0, 0, 0, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s3fxy")
+game_scene = ExtResource("2_014f2")
+save_slots = NodePath("PanelContainer/ScrollContainer/VBoxContainer")
+displayed_slot_data = NodePath("Description")
+animation = NodePath("AnimationPlayer")
+sound = NodePath("../MenuSounds")
+hector_portrait = ExtResource("4_tmset")
+file_HP = NodePath("Description/HPValue")
+file_LV = NodePath("Description/LVValue")
+file_GOLD = NodePath("Description/GoldValue")
+file_playtime = NodePath("Description/TimeValue")
+file_map_completion = NodePath("Description/MAPValue")
+file_current_stage = NodePath("Description/CurrentLocation")
+file_character = NodePath("Description/Character")
+file_name = NodePath("Description/Name")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LoadingScreen" unique_id=713672961]
+libraries/ = SubResource("AnimationLibrary_4ww74")
+autoplay = &"appear"
+
+[node name="MenuLabel" type="Label" parent="LoadingScreen" unique_id=1616038076]
+clip_children = 1
+layout_mode = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 459.0
+offset_bottom = 60.0
+theme = SubResource("Theme_a85sy")
+text = "LOADING_SCREEN_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen/MenuLabel" unique_id=431800759]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_vke4q")
+
+[node name="DescriptionPanel" type="PanelContainer" parent="LoadingScreen" unique_id=1070181070]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 362.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_vwt7n")
+
+[node name="Description" type="Control" parent="LoadingScreen" unique_id=1511490893]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Character" type="TextureRect" parent="LoadingScreen/Description" unique_id=1802746658]
+z_index = 1
+texture_filter = 6
+layout_mode = 0
+offset_left = 7.0
+offset_top = 350.0
+offset_right = 79.0
+offset_bottom = 406.0
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_vndpk")
+expand_mode = 3
+
+[node name="Name" type="Label" parent="LoadingScreen/Description" unique_id=169061939]
+z_index = 1
+layout_mode = 0
+offset_left = 135.0
+offset_top = 380.0
+offset_right = 340.0
+offset_bottom = 412.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "Shüan"
+autowrap_mode = 3
+
+[node name="HPValue" type="Label" parent="LoadingScreen/Description" unique_id=1714442747]
+z_index = 1
+layout_mode = 0
+offset_left = 284.0
+offset_top = 421.0
+offset_right = 340.0
+offset_bottom = 453.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "262"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="GoldValue" type="Label" parent="LoadingScreen/Description" unique_id=1956130761]
+z_index = 1
+layout_mode = 0
+offset_left = 432.0
+offset_top = 421.0
+offset_right = 518.0
+offset_bottom = 453.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "1024"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="LVValue" type="Label" parent="LoadingScreen/Description" unique_id=1447232794]
+z_index = 1
+layout_mode = 0
+offset_left = 167.0
+offset_top = 421.0
+offset_right = 223.0
+offset_bottom = 453.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "10"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="MAPValue" type="Label" parent="LoadingScreen/Description" unique_id=649692853]
+z_index = 1
+layout_mode = 0
+offset_left = 741.0
+offset_top = 421.0
+offset_right = 825.0
+offset_bottom = 453.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "9.25%"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="TimeValue" type="Label" parent="LoadingScreen/Description" unique_id=1481210652]
+z_index = 1
+layout_mode = 0
+offset_left = 416.0
+offset_top = 380.0
+offset_right = 518.0
+offset_bottom = 412.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "0:18:36"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="CurrentLocation" type="Label" parent="LoadingScreen/Description" unique_id=1679352777]
+z_index = 1
+layout_mode = 0
+offset_left = 588.0
+offset_top = 380.0
+offset_right = 825.0
+offset_bottom = 412.0
+theme = SubResource("Theme_su86r")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "Abandoned Monastery"
+horizontal_alignment = 2
+autowrap_mode = 3
+
+[node name="HPLabel" type="Label" parent="LoadingScreen/Description" unique_id=2047067336]
+clip_children = 1
+texture_filter = 2
+layout_mode = 0
+offset_left = 106.0
+offset_top = 419.0
+offset_right = 416.0
+offset_bottom = 471.0
+theme = SubResource("Theme_l45mb")
+text = "HP_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen/Description/HPLabel" unique_id=1512427327]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_huhwp")
+
+[node name="LVLabel" type="Label" parent="LoadingScreen/Description" unique_id=349583750]
+clip_children = 1
+texture_filter = 2
+layout_mode = 0
+offset_top = 419.0
+offset_right = 310.0
+offset_bottom = 471.0
+theme = SubResource("Theme_l45mb")
+text = "MENU_LV"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen/Description/LVLabel" unique_id=732327181]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_huhwp")
+
+[node name="GOLDLabel" type="Label" parent="LoadingScreen/Description" unique_id=1474362019]
+clip_children = 1
+texture_filter = 2
+layout_mode = 0
+offset_left = 226.0
+offset_top = 421.0
+offset_right = 536.0
+offset_bottom = 473.0
+theme = SubResource("Theme_l45mb")
+text = "MENU_GOLD"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen/Description/GOLDLabel" unique_id=965441197]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_huhwp")
+
+[node name="TimeLabel" type="Label" parent="LoadingScreen/Description" unique_id=1846168197]
+clip_children = 1
+texture_filter = 2
+layout_mode = 0
+offset_left = 226.0
+offset_top = 380.0
+offset_right = 536.0
+offset_bottom = 432.0
+theme = SubResource("Theme_l45mb")
+text = "MENU_TIME"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen/Description/TimeLabel" unique_id=1822319299]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_huhwp")
+
+[node name="MAPLabel" type="Label" parent="LoadingScreen/Description" unique_id=1695859537]
+clip_children = 1
+texture_filter = 2
+layout_mode = 0
+offset_left = 534.0
+offset_top = 419.0
+offset_right = 844.0
+offset_bottom = 471.0
+theme = SubResource("Theme_l45mb")
+text = "MENU_MAP_RATIO"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LoadingScreen/Description/MAPLabel" unique_id=1479454309]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_huhwp")
+
+[node name="PanelContainer" type="PanelContainer" parent="LoadingScreen" unique_id=850220103]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 852.0
+offset_bottom = 350.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4cy5i")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LoadingScreen/PanelContainer" unique_id=1714915357]
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer" unique_id=524600985]
+layout_mode = 2
+
+[node name="Slot1" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=2062276465]
+modulate = Color(1, 1, 0, 1)
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot1" unique_id=756491501]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "1"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot1" unique_id=1672071431]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot2" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1250057827]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot2" unique_id=738403352]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "2"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot2" unique_id=1754636697]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot3" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=829399221]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot3" unique_id=2079826510]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "3"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot3" unique_id=1136671946]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot4" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=362379621]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot4" unique_id=1105576263]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "4"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot4" unique_id=457456790]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot5" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1324985132]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot5" unique_id=1955093537]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "5"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot5" unique_id=1666392695]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot6" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=975945263]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot6" unique_id=383945037]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "6"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot6" unique_id=1654888220]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot7" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=2033187769]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot7" unique_id=152288885]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "7"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot7" unique_id=760861009]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot8" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1252845532]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot8" unique_id=708957018]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "8"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot8" unique_id=2083554652]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot9" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1331455750]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot9" unique_id=1766724802]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "9"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot9" unique_id=1961443320]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot10" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=376823609]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot10" unique_id=1804107040]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "10"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot10" unique_id=1534993190]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot11" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1401922398]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot11" unique_id=2106098709]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "11"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot11" unique_id=201500419]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot12" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=181582639]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot12" unique_id=771178540]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "12"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot12" unique_id=1175319334]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_dt47o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fv73t")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ffr4x")
+text = "Empty"
+flat = true
+
+[node name="Slot13" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1887822728]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot13" unique_id=2033675578]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "13"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot13" unique_id=626209453]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot14" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=991200683]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot14" unique_id=1616614580]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "14"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot14" unique_id=550791406]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="Slot15" type="HBoxContainer" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer" unique_id=1659799542]
+modulate = Color(0.31, 0.31, 0.31, 1)
+show_behind_parent = true
+layout_mode = 2
+theme = SubResource("Theme_p3wiw")
+theme_override_constants/separation = 20
+
+[node name="ID" type="Label" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot15" unique_id=2005334955]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+theme = SubResource("Theme_gekwv")
+theme_override_constants/outline_size = 8
+text = "15"
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="LoadingScreen/PanelContainer/ScrollContainer/VBoxContainer/Slot15" unique_id=1517426984]
+layout_mode = 2
+theme = SubResource("Theme_qqicx")
+theme_override_constants/outline_size = 8
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ulvd8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0vcxc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_y4127")
+text = "Empty"
+flat = true
+
+[node name="NameEntry" type="Control" parent="." unique_id=1064181805 node_paths=PackedStringArray("cursor", "letter_box", "name_container", "sound", "animation", "confirm_panel_animation", "confirm_panel")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("19_ofy3n")
+cursor = NodePath("Cursor")
+letter_box = NodePath("LetterBox/Letters")
+name_container = NodePath("Name")
+sound = NodePath("../MenuSounds")
+animation = NodePath("NameEntryAnimation")
+confirm_panel_animation = NodePath("ConfirmPanel/ConfirmAnimation")
+confirm_panel = NodePath("ConfirmPanel/LabelAndButtons/ConfirmOptions/Options")
+
+[node name="MenuLabel" type="Label" parent="NameEntry" unique_id=243323751]
+clip_children = 1
+layout_mode = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 499.0
+offset_bottom = 60.0
+theme = SubResource("Theme_a85sy")
+text = "NAME_ENTRY_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="NameEntry/MenuLabel" unique_id=1798388070]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_vke4q")
+
+[node name="NameBox" type="PanelContainer" parent="NameEntry" unique_id=1931285853]
+modulate = Color(1, 1, 1, 0.894118)
+layout_mode = 0
+offset_left = 210.0
+offset_top = 72.0
+offset_right = 676.0
+offset_bottom = 152.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_ycy3a")
+
+[node name="Name" type="HBoxContainer" parent="NameEntry" unique_id=214681218]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 80.0
+offset_right = 653.9989
+offset_bottom = 144.00021
+theme_override_constants/separation = -12
+
+[node name="LetterBox" type="PanelContainer" parent="NameEntry" unique_id=1154216633]
+modulate = Color(1, 1, 1, 0.894118)
+layout_mode = 0
+offset_left = 25.0
+offset_top = 164.0
+offset_right = 844.0
+offset_bottom = 453.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_7a7m0")
+
+[node name="Letters" type="GridContainer" parent="NameEntry/LetterBox" unique_id=1468445698]
+layout_mode = 2
+theme_override_constants/v_separation = 16
+columns = 11
+script = ExtResource("21_oeuxb")
+
+[node name="Cursor" type="TextureRect" parent="NameEntry" unique_id=1159320798]
+modulate = Color(1.5, 1.5, 1.5, 1)
+layout_mode = 0
+offset_left = 151.0
+offset_top = 240.0
+offset_right = 199.0
+offset_bottom = 288.0
+scale = Vector2(2, 2)
+texture = ExtResource("22_7brg1")
+
+[node name="CursorAnimation" type="AnimationPlayer" parent="NameEntry/Cursor" unique_id=223677368]
+libraries/ = SubResource("AnimationLibrary_dn8ty")
+autoplay = &"shine"
+
+[node name="NameEntryAnimation" type="AnimationPlayer" parent="NameEntry" unique_id=1391621997]
+libraries/ = SubResource("AnimationLibrary_56nmj")
+
+[node name="ConfirmPanel" type="PanelContainer" parent="NameEntry" unique_id=1582761934]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 299.0
+offset_top = 127.0
+offset_right = 571.0
+offset_bottom = 293.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1e-05)
+theme = SubResource("Theme_jtuxx")
+theme_override_styles/panel = SubResource("StyleBoxTexture_c5jnq")
+
+[node name="LabelAndButtons" type="VBoxContainer" parent="NameEntry/ConfirmPanel" unique_id=552307026]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NameEntry/ConfirmPanel/LabelAndButtons" unique_id=890702221]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "CONFIRM_NAME_BUTTON"
+horizontal_alignment = 1
+
+[node name="ConfirmOptions" type="PanelContainer" parent="NameEntry/ConfirmPanel/LabelAndButtons" unique_id=898908491]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nf3ri")
+
+[node name="Options" type="VBoxContainer" parent="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions" unique_id=1925302069]
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options" unique_id=304635643]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../No")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../No")
+theme_override_colors/font_focus_color = Color(1, 0.733333, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_80qg0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h40w8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5ehav")
+action_mode = 0
+text = "YES_BUTTON"
+flat = true
+
+[node name="No" type="Button" parent="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options" unique_id=564848658]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Yes")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Yes")
+theme_override_colors/font_focus_color = Color(1, 0.733333, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_v1tby")
+action_mode = 0
+text = "NO_BUTTON"
+flat = true
+
+[node name="ConfirmAnimation" type="AnimationPlayer" parent="NameEntry/ConfirmPanel" unique_id=2131780084]
+libraries/ = SubResource("AnimationLibrary_6f5xd")
+
+[node name="DifficultySelection" type="Control" parent="." unique_id=1041708731 node_paths=PackedStringArray("options", "sound", "animation", "difficulty_description", "difficulty_image")]
+process_mode = 4
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("16_5m78a")
+options = NodePath("DifficultyPanel/LabelAndButtons/HBoxContainer/DifficultyOptions/Options")
+prologue_scene = ExtResource("18_kdr6d")
+sound = NodePath("../MenuSounds")
+animation = NodePath("DifficultyAnimation")
+difficulty_description = NodePath("DifficultyPanel/LabelAndButtons/DifficultyExplanation")
+difficulty_image = NodePath("DifficultyPanel/LabelAndButtons/HBoxContainer/Image")
+difficulty_images = Array[CompressedTexture2D]([ExtResource("17_dllg5"), ExtResource("18_88xfl"), ExtResource("16_4u8m3")])
+
+[node name="MenuLabel" type="Label" parent="DifficultySelection" unique_id=1862590319]
+clip_children = 1
+layout_mode = 0
+offset_left = 7.0
+offset_top = 8.0
+offset_right = 478.0
+offset_bottom = 60.0
+theme = SubResource("Theme_a85sy")
+text = "DIFFICULTY_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="DifficultySelection/MenuLabel" unique_id=675770618]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_vke4q")
+
+[node name="DifficultyPanel" type="PanelContainer" parent="DifficultySelection" unique_id=1648826972]
+self_modulate = Color(1, 1, 1, 0.776471)
+custom_minimum_size = Vector2(626, 360)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 106.0
+offset_top = 56.0
+offset_right = 732.0
+offset_bottom = 416.0
+grow_horizontal = 2
+theme = SubResource("Theme_jtuxx")
+theme_override_styles/panel = SubResource("StyleBoxTexture_ywgbj")
+
+[node name="LabelAndButtons" type="VBoxContainer" parent="DifficultySelection/DifficultyPanel" unique_id=1277961725]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DifficultyTitle" type="Label" parent="DifficultySelection/DifficultyPanel/LabelAndButtons" unique_id=1306796701]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "SELECT_DIFFICULTY_TITLE"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DifficultySelection/DifficultyPanel/LabelAndButtons" unique_id=570577307]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="DifficultyOptions" type="PanelContainer" parent="DifficultySelection/DifficultyPanel/LabelAndButtons/HBoxContainer" unique_id=2132818754]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nf3ri")
+
+[node name="Options" type="VBoxContainer" parent="DifficultySelection/DifficultyPanel/LabelAndButtons/HBoxContainer/DifficultyOptions" unique_id=1137358276]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Simplified" type="Button" parent="DifficultySelection/DifficultyPanel/LabelAndButtons/HBoxContainer/DifficultyOptions/Options" unique_id=2076963690]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Crazy")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Standard")
+theme_override_colors/font_focus_color = Color(3.27289e-06, 0.900584, 0.856655, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_80qg0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h40w8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5ehav")
+action_mode = 0
+text = "SIMPLIFIED_DIFFICULTY"
+flat = true
+
+[node name="Standard" type="Button" parent="DifficultySelection/DifficultyPanel/LabelAndButtons/HBoxContainer/DifficultyOptions/Options" unique_id=598236961]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Simplified")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Crazy")
+theme_override_colors/font_focus_color = Color(1, 0.733333, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_80qg0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h40w8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5ehav")
+action_mode = 0
+text = "STANDARD_DIFFICULTY"
+flat = true
+
+[node name="Crazy" type="Button" parent="DifficultySelection/DifficultyPanel/LabelAndButtons/HBoxContainer/DifficultyOptions/Options" unique_id=755287598]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../Standard")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Simplified")
+theme_override_colors/font_focus_color = Color(1, 0.432004, 0.389221, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sdm6v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_v1tby")
+action_mode = 0
+text = "CRAZY_DIFFICULTY"
+flat = true
+
+[node name="Image" type="TextureRect" parent="DifficultySelection/DifficultyPanel/LabelAndButtons/HBoxContainer" unique_id=1916719169]
+custom_minimum_size = Vector2(300, 160)
+layout_mode = 2
+texture = ExtResource("18_88xfl")
+expand_mode = 1
+
+[node name="DifficultyExplanation" type="Label" parent="DifficultySelection/DifficultyPanel/LabelAndButtons" unique_id=149905523]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+text = "Difficulty explanation"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmAnimation" type="AnimationPlayer" parent="DifficultySelection/DifficultyPanel" unique_id=825712827]
+libraries/ = SubResource("AnimationLibrary_6f5xd")
+
+[node name="DifficultyAnimation" type="AnimationPlayer" parent="DifficultySelection" unique_id=293781764]
+libraries/ = SubResource("AnimationLibrary_30bmj")
+autoplay = &"appear"
+
+[node name="MenuSounds" type="AudioStreamPlayer" parent="." unique_id=1344771355]
+volume_db = -10.0
+script = ExtResource("11_hjquy")
+audio_library = SubResource("Resource_gqarj")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1428622356]
+volume_db = -15.0
+script = ExtResource("11_hjquy")
+audio_library = SubResource("Resource_wkgca")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1044038052]
+libraries/ = SubResource("AnimationLibrary_5gmm4")
+autoplay = &"appear"
+
+[connection signal="focus_entered" from="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/Yes" to="NameEntry" method="_on_button_focused"]
+[connection signal="pressed" from="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/Yes" to="NameEntry" method="_on_yes_pressed"]
+[connection signal="focus_entered" from="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/No" to="NameEntry" method="_on_button_focused"]
+[connection signal="pressed" from="NameEntry/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/No" to="NameEntry" method="_on_no_pressed"]

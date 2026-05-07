@@ -1,0 +1,804 @@
+[gd_scene format=3 uid="uid://dk6ln3pa1ra6q"]
+
+[ext_resource type="Script" uid="uid://db2g34ep3sicd" path="res://SampleProject/Scripts/System/menu_sounds.gd" id="1_a0owa"]
+[ext_resource type="Script" uid="uid://bsr6ixj1h4r5y" path="res://SampleProject/extra_scenes/HUD/training_menu.gd" id="1_c8rss"]
+[ext_resource type="Script" uid="uid://c8movixc3pc7b" path="res://SampleProject/Scripts/AudioLibrary.gd" id="2_rcdex"]
+[ext_resource type="Script" uid="uid://cbg6erhltejbh" path="res://SampleProject/Scripts/System/training_mode.gd" id="2_wsu2r"]
+[ext_resource type="PackedScene" uid="uid://c6b7toh8yj33q" path="res://SampleProject/enemies/Ctulhu/ctulhu.tscn" id="3_2stfb"]
+[ext_resource type="Script" uid="uid://o0uxsdxy5fxd" path="res://SampleProject/Scripts/soundEffect.gd" id="3_cckcb"]
+[ext_resource type="AudioStream" uid="uid://ciixnwaj2l7s7" path="res://assets/sounds/Menu/Cursor.wav" id="4_q8ayk"]
+[ext_resource type="PackedScene" uid="uid://cl543nev3n2bf" path="res://SampleProject/enemies/AxeArmor/axe_armor.tscn" id="4_ygfm7"]
+[ext_resource type="AudioStream" uid="uid://d0e646nkdhatc" path="res://assets/sounds/Menu/Confirm.wav" id="5_0d0in"]
+[ext_resource type="PackedScene" uid="uid://bn5w03bpeuhmt" path="res://SampleProject/enemies/ArmorKnight/armor_knight.tscn" id="5_rbbvo"]
+[ext_resource type="AudioStream" uid="uid://8ki0ee60uegc" path="res://assets/sounds/Menu/Denied.MP3" id="6_6voui"]
+[ext_resource type="PackedScene" uid="uid://b15fvv131wq0u" path="res://SampleProject/Maps/TrainingRoom/training_room.tscn" id="6_ygfm7"]
+[ext_resource type="Shader" uid="uid://diku0uk4in6gs" path="res://SampleProject/Shaders/aura.gdshader" id="7_4qgc5"]
+[ext_resource type="PackedScene" uid="uid://fld271wig6jo" path="res://SampleProject/enemies/Banshee/banshee.tscn" id="7_iv4ef"]
+[ext_resource type="PackedScene" uid="uid://dj1w5vx1ut6l3" path="res://SampleProject/enemies/BlackPanther/black_panther.tscn" id="7_mo7a4"]
+[ext_resource type="Texture2D" uid="uid://cx1wxmu3nscdw" path="res://assets/images/PerfectGuard.png" id="7_rbbvo"]
+[ext_resource type="PackedScene" uid="uid://dttmy0kvxpsi7" path="res://SampleProject/enemies/Skeleton/skeleton.tscn" id="8_hwf47"]
+[ext_resource type="FontFile" uid="uid://chxn05h5dsxi2" path="res://assets/sprites/Font/OldLondon.ttf" id="8_rcdex"]
+[ext_resource type="FontFile" uid="uid://ma2njl02pxj6" path="res://assets/sprites/Font/Olondona.otf" id="9_cckcb"]
+[ext_resource type="Texture2D" uid="uid://chgh1icjepfq" path="res://assets/images/Guarding.png" id="10_1qa27"]
+[ext_resource type="PackedScene" uid="uid://dfuncyp0yhrbk" path="res://SampleProject/enemies/Slinger/slinger.tscn" id="10_nno0u"]
+[ext_resource type="PackedScene" uid="uid://bcqff14dmgwpf" path="res://SampleProject/enemies/BlackCrow/black_crow.tscn" id="11_mo7a4"]
+[ext_resource type="Texture2D" uid="uid://p30gqbuy6e5q" path="res://assets/sprites/HUD/Containers/DialogueBox/Crop.png" id="11_ylbde"]
+[ext_resource type="FontFile" uid="uid://cm6bf6lrkmmyh" path="res://assets/sprites/Font/McMillenBold.ttf" id="12_c8rss"]
+[ext_resource type="Texture2D" uid="uid://c3dlxt5slpfrb" path="res://assets/images/QuickRecovery.png" id="13_kkyoe"]
+[ext_resource type="FontFile" uid="uid://bkqeydh4cq86s" path="res://assets/sprites/Font/McMillen.ttf" id="13_wsu2r"]
+[ext_resource type="Script" uid="uid://diy6tlfq0jpgk" path="res://SampleProject/Scripts/System/Menu/ButtonTextEffect.gd" id="14_0hsmt"]
+[ext_resource type="PackedScene" uid="uid://2vc38i25e1l" path="res://SampleProject/enemies/Ukoback/ukoback.tscn" id="14_vfpqg"]
+[ext_resource type="Texture2D" uid="uid://bnlpxm2lxsvkr" path="res://assets/images/Projectiles.png" id="15_ibmff"]
+[ext_resource type="PackedScene" uid="uid://bvk8m1t7uwv0b" path="res://SampleProject/enemies/Une/Une.tscn" id="15_jglwd"]
+[ext_resource type="Texture2D" uid="uid://crcfhm5rjevsv" path="res://assets/images/Techniques.png" id="16_lv2mb"]
+[ext_resource type="Texture2D" uid="uid://c04tyhgta24qi" path="res://assets/images/BackdashCancel.png" id="19_kkyoe"]
+[ext_resource type="Texture2D" uid="uid://dxpcqr0cq2mja" path="res://assets/images/JumpCancel.png" id="28_r3xt7"]
+
+[sub_resource type="Resource" id="Resource_0hsmt"]
+script = ExtResource("2_wsu2r")
+title = "GUARD"
+description = "Block incoming attacks by holding down [[R1]].
+
+By doing so, Hector will receive reduced damage or none whatsoever and will block incoming projectiles as well.
+Be careful: using it too much will cause a guard break."
+challenge_beginner = "Block 10 attacks from an Axe Armor."
+challenge_intermediate = "Block 10 attacks from a Armor Knight."
+challenge_advanced = "Block 10 attacks from a Devil."
+icon = ExtResource("10_1qa27")
+enemies_beginner = Array[PackedScene]([ExtResource("4_ygfm7")])
+enemies_intermediate = Array[PackedScene]([ExtResource("5_rbbvo")])
+enemies_advanced = Array[PackedScene]([ExtResource("3_2stfb")])
+damage_upon_hit = 25
+hearts_to_collect = 10
+type = 4
+id = 28
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_rbbvo"]
+script = ExtResource("2_wsu2r")
+title = "PERFECT GUARD"
+description = "Press [[R1]] the very instant Hector is going to get hit.
+
+Perfect guarding attacks restores Hector's MP, the currently deployed Innocent Devil's Hearts and all Guard Health.
+It is also possible to block Red Spark attacks this way."
+challenge_beginner = "Perfect guard 5 attacks from Skeleton."
+challenge_intermediate = "Perfect guard 6 attacks from Armor Knight."
+challenge_advanced = "Perfect guard 7 attacks from Black Panther."
+icon = ExtResource("7_rbbvo")
+enemies_beginner = Array[PackedScene]([ExtResource("8_hwf47")])
+enemies_intermediate = Array[PackedScene]([ExtResource("5_rbbvo")])
+enemies_advanced = Array[PackedScene]([ExtResource("7_mo7a4")])
+damage_upon_hit = 15
+hearts_to_collect = 5
+heart_level_multiplier = 1.2
+type = 7
+id = 12
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_jglwd"]
+script = ExtResource("2_wsu2r")
+title = "QUICK RECOVERY"
+description = "After suffering from any aerial knockback, press [[L1]] while landing to backdash swiftly.
+
+This will give Hector a moment of invincibility, making it easier to escape from cornering scenarios."
+challenge_beginner = "Quick recover 3 times from Slinger."
+challenge_intermediate = "Quick recover 6 times from Black Crow."
+challenge_advanced = "Quick recover 9 times from Banshee."
+icon = ExtResource("13_kkyoe")
+enemies_beginner = Array[PackedScene]([ExtResource("10_nno0u")])
+enemies_intermediate = Array[PackedScene]([ExtResource("11_mo7a4")])
+enemies_advanced = Array[PackedScene]([ExtResource("7_iv4ef")])
+damage_upon_hit = 10
+hearts_to_collect = 3
+heart_level_multiplier = 2.0
+type = 6
+id = 6
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_mo7a4"]
+script = ExtResource("2_wsu2r")
+title = "PROJECTILES"
+description = "Most enemy projectiles that aren't unblockable can be destroyed using attacks.
+
+This can prove most useful if Hector wields long ranged weapons as it can keep him from consuming Guard Health."
+challenge_beginner = "Destroy 10 of Ukoback's fireballs."
+challenge_intermediate = "Destroy 15 axes from Axe Armors."
+challenge_advanced = "Destroy 20 bones from Slingers."
+icon = ExtResource("15_ibmff")
+enemies_beginner = Array[PackedScene]([ExtResource("14_vfpqg")])
+enemies_intermediate = Array[PackedScene]([ExtResource("4_ygfm7"), ExtResource("4_ygfm7")])
+enemies_advanced = Array[PackedScene]([ExtResource("10_nno0u"), ExtResource("10_nno0u")])
+damage_upon_hit = 20
+hearts_to_collect = 10
+heart_level_multiplier = 1.5
+type = 7
+id = 13
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_vfpqg"]
+script = ExtResource("2_wsu2r")
+title = "TECHNIQUES"
+description = "Techniques are moves that Hector can use once he gains proficiency with certain weapon types and usually require Focus and command inputs to be used.
+These are much stronger moves than normal attacks and can be used to change the flow of battle in Hector's favor."
+challenge_beginner = "Use command inputs 3 times in 15 seconds."
+challenge_intermediate = "Use command inputs 6 times in 15 seconds."
+challenge_advanced = "Use command inputs 9 times in 15 seconds."
+icon = ExtResource("16_lv2mb")
+enemies_beginner = Array[PackedScene]([ExtResource("8_hwf47")])
+enemies_intermediate = Array[PackedScene]([ExtResource("8_hwf47")])
+enemies_advanced = Array[PackedScene]([ExtResource("8_hwf47")])
+HP_depletion_in = 15.0
+hearts_to_collect = 3
+heart_level_multiplier = 2.0
+type = 2
+id = 6
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_ibmff"]
+script = ExtResource("2_wsu2r")
+title = "JUMP CANCEL"
+description = "Jump Cancel is an innate technique that Hector can perform when using Sword and Knuckle-type weapons to recover much more quickly from landed attacks. 
+Perform a short-hop by very briefly pressing [[Cross]], then quickly attack with your weapon: upon landing, the attack is cancelled."
+challenge_beginner = "Perform 5 jump cancels in 5 seconds."
+challenge_intermediate = "Perform 10 jump cancels in 5 seconds."
+challenge_advanced = "Perform 15 jump cancels in 5 seconds."
+icon = ExtResource("28_r3xt7")
+enemies_beginner = Array[PackedScene]([ExtResource("8_hwf47")])
+enemies_intermediate = Array[PackedScene]([ExtResource("8_hwf47")])
+enemies_advanced = Array[PackedScene]([ExtResource("8_hwf47")])
+HP_depletion_in = 5.0
+hearts_to_collect = 5
+heart_level_multiplier = 2.0
+type = 7
+id = 14
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_lv2mb"]
+script = ExtResource("2_wsu2r")
+title = "BACKDASH CANCEL"
+description = "Backdash Cancel is an innate technique that Hector can perform with any weapon or action to quickly recover from any animation.
+While performing any action on the ground, press [[L1]].
+The backdash itself can also be cancelled by jumping."
+challenge_beginner = "Backdash cancel 5 times in 10 seconds."
+challenge_intermediate = "Backdash cancel 10 times in 10 seconds."
+challenge_advanced = "Backdash cancel 15 times in 10 seconds."
+icon = ExtResource("19_kkyoe")
+enemies_beginner = Array[PackedScene]([ExtResource("15_jglwd")])
+enemies_intermediate = Array[PackedScene]([ExtResource("15_jglwd")])
+enemies_advanced = Array[PackedScene]([ExtResource("15_jglwd")])
+HP_depletion_in = 10.0
+hearts_to_collect = 5
+heart_level_multiplier = 2.0
+type = 6
+id = 7
+metadata/_custom_type_script = "uid://cbg6erhltejbh"
+
+[sub_resource type="Resource" id="Resource_j43w6"]
+script = ExtResource("3_cckcb")
+Tag = "cursor"
+stream = ExtResource("4_q8ayk")
+metadata/_custom_type_script = "uid://o0uxsdxy5fxd"
+
+[sub_resource type="Resource" id="Resource_i2vnw"]
+script = ExtResource("3_cckcb")
+Tag = "confirm"
+stream = ExtResource("5_0d0in")
+metadata/_custom_type_script = "uid://o0uxsdxy5fxd"
+
+[sub_resource type="Resource" id="Resource_18uob"]
+script = ExtResource("3_cckcb")
+Tag = "denied"
+stream = ExtResource("6_6voui")
+metadata/_custom_type_script = "uid://o0uxsdxy5fxd"
+
+[sub_resource type="Resource" id="Resource_1qa27"]
+script = ExtResource("2_rcdex")
+sound_effects = Array[ExtResource("3_cckcb")]([SubResource("Resource_j43w6"), SubResource("Resource_i2vnw"), SubResource("Resource_18uob")])
+metadata/_custom_type_script = "uid://c8movixc3pc7b"
+
+[sub_resource type="Gradient" id="Gradient_hxamm"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ylbde"]
+gradient = SubResource("Gradient_hxamm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c8rss"]
+noise_type = 2
+frequency = 0.0071
+fractal_type = 3
+fractal_lacunarity = 3.0
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hetj2"]
+noise = SubResource("FastNoiseLite_c8rss")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wsu2r"]
+shader = ExtResource("7_4qgc5")
+shader_parameter/n = SubResource("NoiseTexture2D_hetj2")
+shader_parameter/min_intensity = 0.7
+shader_parameter/max_intensity = 1.0
+shader_parameter/speed_x = 100.0
+shader_parameter/speed_y = 5.0
+shader_parameter/fade_start = 0.2
+shader_parameter/fade_end = 1.0
+
+[sub_resource type="Gradient" id="Gradient_ehr0e"]
+offsets = PackedFloat32Array(0.00763359, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0hsmt"]
+gradient = SubResource("Gradient_ehr0e")
+width = 256
+height = 256
+
+[sub_resource type="Theme" id="Theme_cckcb"]
+default_font = ExtResource("8_rcdex")
+default_font_size = 48
+
+[sub_resource type="Gradient" id="Gradient_kkyoe"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.706391, 0.761794, 0.819929, 1, 0.888787, 0.862144, 0.861713, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q8ayk"]
+gradient = SubResource("Gradient_kkyoe")
+width = 560
+height = 48
+fill_from = Vector2(0.0318471, 0.22293)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_q8ayk"]
+default_font = ExtResource("9_cckcb")
+default_font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0d0in"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6voui"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4qgc5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1qa27"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ylbde"]
+load_path = "res://.godot/imported/MenuButton.png-2218ea1ce660447b1007ccb1fa85dce2.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2stfb"]
+content_margin_top = 50.0
+texture = ExtResource("11_ylbde")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="Theme" id="Theme_ygfm7"]
+default_font = ExtResource("12_c8rss")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_rbbvo"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.706391, 0.761794, 0.819929, 1, 0.888787, 0.862144, 0.861713, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pscbs"]
+gradient = SubResource("Gradient_rbbvo")
+width = 560
+height = 32
+fill_from = Vector2(0.02364865, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_iv4ef"]
+default_font = ExtResource("13_wsu2r")
+default_font_size = 32
+
+[sub_resource type="Animation" id="Animation_ygfm7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display/BlackBackground:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Description/PanelContainer:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(649, 400)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Description:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2stfb"]
+resource_name = "open"
+length = 0.67
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display/BlackBackground:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TrainingLabel:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Buttons:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("OtherInfo:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Description/PanelContainer:size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.06666667, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(649, 0), Vector2(649, 400)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Description:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Description/Icon:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.4, 0.6666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Description/Title:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.4, 0.6666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Description/Description:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.4, 0.6666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rbbvo"]
+_data = {
+&"RESET": SubResource("Animation_ygfm7"),
+&"open": SubResource("Animation_2stfb")
+}
+
+[node name="TrainingMenu" type="Control" unique_id=1901934013 node_paths=PackedStringArray("animation", "default_button", "buttons", "sound", "training_icon", "training_description", "training_title", "challenge_level_label", "challenge_description_label")]
+process_mode = 3
+visible = false
+z_index = 9
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c8rss")
+trainings = Array[ExtResource("2_wsu2r")]([SubResource("Resource_0hsmt"), SubResource("Resource_rbbvo"), SubResource("Resource_jglwd"), SubResource("Resource_mo7a4"), SubResource("Resource_vfpqg"), SubResource("Resource_ibmff"), SubResource("Resource_lv2mb")])
+animation = NodePath("AnimationPlayer")
+training_room = ExtResource("6_ygfm7")
+default_button = NodePath("Buttons/Guard")
+buttons = NodePath("Buttons")
+sound = NodePath("PolyphonicMenuAudio")
+training_icon = NodePath("Description/Icon")
+training_description = NodePath("Description/Description")
+training_title = NodePath("Description/Title")
+challenge_level_label = NodePath("OtherInfo/LevelDesc")
+challenge_description_label = NodePath("OtherInfo/ChallengeDesc")
+
+[node name="PolyphonicMenuAudio" type="AudioStreamPlayer" parent="." unique_id=1532390462]
+volume_db = -10.0
+script = ExtResource("1_a0owa")
+audio_library = SubResource("Resource_1qa27")
+metadata/_custom_type_script = "uid://db2g34ep3sicd"
+
+[node name="Display" type="Node2D" parent="." unique_id=2070323736]
+
+[node name="BlackBackground" type="TextureRect" parent="Display" unique_id=1833107795]
+show_behind_parent = true
+offset_right = 868.0
+offset_bottom = 480.0
+texture = SubResource("GradientTexture1D_ylbde")
+
+[node name="AnimatedBackground" type="TextureRect" parent="Display/BlackBackground" unique_id=1010415938]
+modulate = Color(0.326448, 0.0011623095, 0.5538954, 1)
+material = SubResource("ShaderMaterial_wsu2r")
+layout_mode = 0
+offset_top = 31.0
+offset_right = 865.0
+offset_bottom = 480.0
+texture = SubResource("GradientTexture2D_0hsmt")
+flip_v = true
+
+[node name="TrainingLabel" type="Label" parent="." unique_id=2126107852]
+clip_children = 1
+layout_mode = 0
+offset_left = 25.0
+offset_top = 8.0
+offset_right = 517.0
+offset_bottom = 60.0
+theme = SubResource("Theme_cckcb")
+text = "Training"
+
+[node name="TextureRect" type="TextureRect" parent="TrainingLabel" unique_id=851935009]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 559.0
+offset_bottom = 48.0
+texture = SubResource("GradientTexture2D_q8ayk")
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1952934830]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 71.0
+offset_right = 182.0
+offset_bottom = 197.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Guard" type="Button" parent="Buttons" unique_id=640489457]
+layout_mode = 2
+focus_neighbor_top = NodePath("../BackdashCancel")
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Guard
+"
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+icon_alignment = 1
+
+[node name="PerfectGuard" type="Button" parent="Buttons" unique_id=1353484356]
+layout_mode = 2
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Perfect Guard"
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+icon_alignment = 1
+
+[node name="QuickRecover" type="Button" parent="Buttons" unique_id=1330689322]
+layout_mode = 2
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Quick Recover"
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+icon_alignment = 1
+
+[node name="Projectiles" type="Button" parent="Buttons" unique_id=1013543508]
+layout_mode = 2
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Projectiles"
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+text_overrun_behavior = 1
+icon_alignment = 1
+
+[node name="Techniques" type="Button" parent="Buttons" unique_id=1143142968]
+layout_mode = 2
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Techniques"
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+text_overrun_behavior = 1
+icon_alignment = 1
+
+[node name="JumpCancel" type="Button" parent="Buttons" unique_id=95787876]
+layout_mode = 2
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Jump Cancel"
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+icon_alignment = 1
+
+[node name="BackdashCancel" type="Button" parent="Buttons" unique_id=1959719995]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Guard")
+theme = SubResource("Theme_q8ayk")
+theme_override_constants/outline_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0d0in")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_6voui")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4qgc5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1qa27")
+action_mode = 0
+text = "Backdash C."
+icon = SubResource("CompressedTexture2D_ylbde")
+flat = true
+text_overrun_behavior = 1
+icon_alignment = 1
+
+[node name="Description" type="Control" parent="." unique_id=39891574]
+z_index = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="TextureRect" parent="Description" unique_id=1321725207]
+modulate = Color(1, 1, 1, 0.1875)
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 381.0
+offset_top = 43.0
+offset_right = 602.53845
+offset_bottom = 203.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("28_r3xt7")
+expand_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Description" unique_id=1708780157]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 20.0
+offset_right = 846.0
+offset_bottom = 420.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_2stfb")
+
+[node name="Title" type="Label" parent="Description" unique_id=1894907878]
+modulate = Color(1, 1, 1, 0.1875)
+clip_children = 1
+layout_mode = 0
+offset_left = 271.0
+offset_top = 31.0
+offset_right = 763.0
+offset_bottom = 79.0
+theme = SubResource("Theme_ygfm7")
+text = "QUICK RECOVERY"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Description/Title" unique_id=1225012414]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_pscbs")
+
+[node name="Description" type="RichTextLabel" parent="Description" unique_id=1227804265]
+modulate = Color(1, 1, 1, 0.1875)
+layout_mode = 0
+offset_left = 207.0
+offset_top = 227.0
+offset_right = 836.0
+offset_bottom = 392.0
+theme = SubResource("Theme_iv4ef")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "Backdash Cancel is an innate technique that Hector can perform with any weapon or action to quickly recover from any animation.
+While performing any action on the ground, press [img]res://assets/sprites/HUD/Buttons/L1.png[/img].
+The backdash itself can also be cancelled by jumping."
+script = ExtResource("14_0hsmt")
+new_text = "Backdash Cancel is an innate technique that Hector can perform with any weapon or action to quickly recover from any animation.
+While performing any action on the ground, press [[L1]].
+The backdash itself can also be cancelled by jumping."
+metadata/_custom_type_script = "uid://diy6tlfq0jpgk"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=412362268]
+libraries/ = SubResource("AnimationLibrary_rbbvo")
+
+[node name="OtherInfo" type="Control" parent="." unique_id=870932340]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Challenge" type="Label" parent="OtherInfo" unique_id=361709190]
+clip_children = 1
+layout_mode = 0
+offset_left = 244.0
+offset_top = 423.0
+offset_right = 736.0
+offset_bottom = 471.0
+theme = SubResource("Theme_ygfm7")
+text = "Challenge:"
+
+[node name="TextureRect" type="TextureRect" parent="OtherInfo/Challenge" unique_id=1676033979]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_pscbs")
+
+[node name="Level" type="Label" parent="OtherInfo" unique_id=215373511]
+clip_children = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 423.0
+offset_right = 508.0
+offset_bottom = 471.0
+theme = SubResource("Theme_ygfm7")
+text = "Level:"
+
+[node name="TextureRect" type="TextureRect" parent="OtherInfo/Level" unique_id=952563810]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_pscbs")
+
+[node name="ChallengeDesc" type="RichTextLabel" parent="OtherInfo" unique_id=1596616018]
+layout_mode = 0
+offset_left = 372.0
+offset_top = 423.0
+offset_right = 897.0
+offset_bottom = 455.0
+theme = SubResource("Theme_iv4ef")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "Block 10 attacks from an Axe Armor."
+script = ExtResource("14_0hsmt")
+new_text = "Block 10 attacks from an Axe Armor."
+metadata/_custom_type_script = "uid://diy6tlfq0jpgk"
+
+[node name="LevelDesc" type="RichTextLabel" parent="OtherInfo" unique_id=2143391875]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 423.0
+offset_right = 619.0
+offset_bottom = 455.0
+theme = SubResource("Theme_iv4ef")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "Beginner"
+script = ExtResource("14_0hsmt")
+new_text = "Beginner"
+metadata/_custom_type_script = "uid://diy6tlfq0jpgk"
+
+[node name="ChangeLevel" type="RichTextLabel" parent="OtherInfo" unique_id=1449334940]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 453.0
+offset_right = 535.0
+offset_bottom = 485.0
+theme = SubResource("Theme_iv4ef")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = " Change level: [img]res://assets/sprites/HUD/Buttons/L1.png[/img]/[img]res://assets/sprites/HUD/Buttons/R1.png[/img]"
+script = ExtResource("14_0hsmt")
+new_text = " Change level: [[L1]]/[[R1]]"
+metadata/_custom_type_script = "uid://diy6tlfq0jpgk"

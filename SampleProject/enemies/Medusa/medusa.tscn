@@ -1,0 +1,1157 @@
+[gd_scene format=3 uid="uid://dvl5nkdk3iowa"]
+
+[ext_resource type="Shader" uid="uid://dtfxu1jn7ht65" path="res://SampleProject/Shaders/rainbowradial.gdshader" id="1_06p1i"]
+[ext_resource type="Script" uid="uid://cfqa3hnif02dd" path="res://SampleProject/enemies/Medusa/medusa.gd" id="1_gsdjv"]
+[ext_resource type="Script" uid="uid://dwqs3a3odtwne" path="res://SampleProject/Scripts/EnemyStats.gd" id="2_vomdi"]
+[ext_resource type="Script" uid="uid://b6rmc6evqalxh" path="res://SampleProject/Scripts/polyphonic_audio_player.gd" id="3_3m0ml"]
+[ext_resource type="Texture2D" uid="uid://doii8n6cb153x" path="res://assets/sprites/Enemies/Medusa/Medusa.png" id="3_ftvva"]
+[ext_resource type="Script" uid="uid://d0ffw2f0aswn" path="res://SampleProject/Scripts/damage_location.gd" id="4_f68lk"]
+[ext_resource type="Script" uid="uid://c8movixc3pc7b" path="res://SampleProject/Scripts/AudioLibrary.gd" id="5_64g5d"]
+[ext_resource type="PackedScene" uid="uid://beartgufu5i2u" path="res://SampleProject/extra_scenes/floating_numbers.tscn" id="5_vl7nl"]
+[ext_resource type="Script" uid="uid://o0uxsdxy5fxd" path="res://SampleProject/Scripts/soundEffect.gd" id="6_0ie04"]
+[ext_resource type="AudioStream" uid="uid://2qlxt0kcr6rt" path="res://assets/sounds/Enemies/Medusa/MedusaSword1.MP3" id="7_aaxb1"]
+[ext_resource type="Script" uid="uid://muxldb714flj" path="res://SampleProject/enemies/Medusa/MedusaSpawn.gd" id="7_bfexr"]
+[ext_resource type="Script" uid="uid://d030e1moein00" path="res://SampleProject/enemies/Medusa/MedusaIdle.gd" id="8_ij2bj"]
+[ext_resource type="AudioStream" uid="uid://ddf6pitk28yn7" path="res://assets/sounds/Enemies/Medusa/MedusaSword2.MP3" id="8_okw4p"]
+[ext_resource type="Script" uid="uid://bdf8tjequtk57" path="res://SampleProject/enemies/Medusa/MedusaSword.gd" id="9_igd4c"]
+[ext_resource type="AudioStream" uid="uid://b28e4f3niy07g" path="res://assets/sounds/Enemies/Medusa/MedusaClever.MP3" id="9_pws2t"]
+[ext_resource type="AudioStream" uid="uid://d08f535i38bs5" path="res://assets/sounds/Enemies/Medusa/MedusaSerpents.MP3" id="10_mar4y"]
+[ext_resource type="Script" uid="uid://c2b7nts4rllt0" path="res://SampleProject/enemies/Medusa/MedusaBeam.gd" id="10_s3igb"]
+[ext_resource type="AudioStream" uid="uid://vrqutmdws6ue" path="res://assets/sounds/Enemies/Medusa/MedusaTurnToStone.MP3" id="11_faa04"]
+[ext_resource type="AudioStream" uid="uid://df2xk841iad55" path="res://assets/sounds/Enemies/Medusa/MedusaLaser.MP3" id="12_j8ipy"]
+[ext_resource type="Script" uid="uid://eyk6u5fokh6j" path="res://SampleProject/enemies/Medusa/MedusaSummon.gd" id="12_slqe2"]
+[ext_resource type="PackedScene" uid="uid://dy2anuk68qs8g" path="res://SampleProject/enemies/Medusa/medusa_serpent.tscn" id="13_6vr2n"]
+[ext_resource type="AudioStream" uid="uid://c2rix3wcfkj3u" path="res://assets/sounds/Enemies/Medusa/MedusaDamnYou.MP3" id="13_8c1gw"]
+[ext_resource type="Script" uid="uid://cmkoy3k8md6tc" path="res://SampleProject/enemies/Medusa/MedusaStoneCircle.gd" id="13_eq2aj"]
+[ext_resource type="AudioStream" uid="uid://div6u71f6cmbp" path="res://assets/sounds/Enemies/Medusa/MedusaLockIn.MP3" id="14_ewe07"]
+[ext_resource type="AudioStream" uid="uid://b7hpfbmfxiptp" path="res://assets/sounds/Enemies/Medusa/MedusaDead.MP3" id="15_jbuwr"]
+[ext_resource type="Texture2D" uid="uid://p1t5i4sxhu71" path="res://assets/sprites/Effects/floaty_64.png" id="16_rfqid"]
+[ext_resource type="Script" uid="uid://d2kqkdfhgcbi7" path="res://SampleProject/Scripts/System/state_machine.gd" id="19_bbwiy"]
+[ext_resource type="PackedScene" uid="uid://t6lypsds827a" path="res://SampleProject/Powers/stone_circle.tscn" id="25_ij3d6"]
+[ext_resource type="Script" uid="uid://j3fu214ls6aw" path="res://SampleProject/enemies/Medusa/MedusaDash.gd" id="26_tmq2m"]
+[ext_resource type="PackedScene" uid="uid://jvlxbvrpvbmy" path="res://SampleProject/extra_scenes/red_spark.tscn" id="27_bqh4w"]
+[ext_resource type="Script" uid="uid://d1g0hxd77urou" path="res://SampleProject/enemies/Medusa/MedusaDying.gd" id="27_g4cgq"]
+[ext_resource type="PackedScene" uid="uid://bhhgeq5d6tj2h" path="res://SampleProject/enemies/Medusa/medusa_statue_break.tscn" id="28_36aiq"]
+[ext_resource type="AudioStream" uid="uid://hsx6jf5238fb" path="res://assets/sounds/Powerups/ActivateRelic.MP3" id="29_kf7kh"]
+[ext_resource type="Texture2D" uid="uid://cdl1ueqd58vuq" path="res://assets/sprites/Effects/StoneDebris.png" id="32_elr24"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kvqus"]
+shader = ExtResource("1_06p1i")
+shader_parameter/influence = 0.5
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/speed = 1.0
+shader_parameter/mix_colors = false
+shader_parameter/enabled = false
+shader_parameter/sheet_columns = 20
+shader_parameter/sheet_rows = 20
+shader_parameter/petrified = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nnb1"]
+size = Vector2(30.5, 61.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1ylr"]
+size = Vector2(20.5, 43)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6cgv"]
+size = Vector2(578, 166.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iexoe"]
+size = Vector2(40, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ws48m"]
+size = Vector2(22, 35.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anh8d"]
+size = Vector2(600, 3.5)
+
+[sub_resource type="Resource" id="Resource_rnvkh"]
+script = ExtResource("6_0ie04")
+Tag = "sword_1"
+stream = ExtResource("7_aaxb1")
+
+[sub_resource type="Resource" id="Resource_ehchc"]
+script = ExtResource("6_0ie04")
+Tag = "sword_2"
+stream = ExtResource("8_okw4p")
+
+[sub_resource type="Resource" id="Resource_3d3bo"]
+script = ExtResource("6_0ie04")
+Tag = "clever"
+stream = ExtResource("9_pws2t")
+
+[sub_resource type="Resource" id="Resource_b1wyx"]
+script = ExtResource("6_0ie04")
+Tag = "serpents"
+stream = ExtResource("10_mar4y")
+
+[sub_resource type="Resource" id="Resource_66y61"]
+script = ExtResource("6_0ie04")
+Tag = "laser"
+stream = ExtResource("12_j8ipy")
+
+[sub_resource type="Resource" id="Resource_2lsjj"]
+script = ExtResource("6_0ie04")
+Tag = "damn"
+stream = ExtResource("13_8c1gw")
+
+[sub_resource type="Resource" id="Resource_n6tbx"]
+script = ExtResource("6_0ie04")
+Tag = "lock_in"
+stream = ExtResource("14_ewe07")
+
+[sub_resource type="Resource" id="Resource_mmy24"]
+script = ExtResource("6_0ie04")
+Tag = "dead"
+stream = ExtResource("15_jbuwr")
+
+[sub_resource type="Resource" id="Resource_8detw"]
+script = ExtResource("6_0ie04")
+Tag = "stone"
+stream = ExtResource("11_faa04")
+
+[sub_resource type="Resource" id="Resource_umnkv"]
+script = ExtResource("5_64g5d")
+sound_effects = Array[ExtResource("6_0ie04")]([SubResource("Resource_rnvkh"), SubResource("Resource_ehchc"), SubResource("Resource_3d3bo"), SubResource("Resource_b1wyx"), SubResource("Resource_66y61"), SubResource("Resource_2lsjj"), SubResource("Resource_n6tbx"), SubResource("Resource_mmy24"), SubResource("Resource_8detw")])
+
+[sub_resource type="Curve" id="Curve_va3vl"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0.00497513, 5), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_5pg3w"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_kkh13"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hitbox/HitboxShape:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LaserEffect:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LaserEffect:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.22173]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LaserOrigin:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LaserOrigin/LaserHitbox/LaserShape:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DashEffect:emitting")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("DashEffect:one_shot")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Sprite2D:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("SwordHitbox/SwordShape:disabled")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("DashHitbox/DashShape:disabled")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Magic:emitting")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Sprite2D:material")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("DeathDebris:emitting")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_vr6e8"]
+resource_name = "appear"
+length = 1.5
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.14286, 1.28571),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.42857),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"setBossBar"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_y4yk6"]
+resource_name = "sword"
+length = 3.0
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 1.25, 1.3, 2.65, 2.7, 2.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 9, 8, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DashEffect:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DashEffect:one_shot")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.2, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 1.2, 2.7, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1.7, 1.3, 1), Color(1, 1.7, 1.3, 1), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StateMachine/Dash")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"applyDashSpeed"
+}]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("DashHitbox/DashShape:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.15, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Hitbox/HitboxShape:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.15, 2.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7712c"]
+shader = ExtResource("1_06p1i")
+shader_parameter/influence = 0.5
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/speed = 1.0
+shader_parameter/mix_colors = false
+shader_parameter/enabled = false
+shader_parameter/sheet_columns = 20
+shader_parameter/sheet_rows = 20
+shader_parameter/petrified = true
+
+[sub_resource type="Animation" id="Animation_po0w4"]
+resource_name = "die"
+length = 4.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [5, 6]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitbox/HitboxShape:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:material")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_7712c")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathDebris:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StateMachine/Dying")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"explode"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(4.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SwordHitbox/SwordShape:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("DashHitbox/DashShape:disabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("LaserOrigin/LaserHitbox/LaserShape:disabled")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_17pf7"]
+resource_name = "idle"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+
+[sub_resource type="Animation" id="Animation_l8ltl"]
+resource_name = "laser"
+length = 2.65
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.8, 0.9, 0.95, 1, 2.55, 2.6, 2.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [11, 12, 13, 14, 13, 12, 11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LaserEffect:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LaserEffect:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 2.55),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [1.22173, -1.22173]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LaserOrigin:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1, 2.55),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [1.22173, -1.22173]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LaserOrigin/LaserHitbox/LaserShape:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1, 2.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LaserEffect")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"restart"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PolyphonicAudioPlayer")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["laser"],
+"method": &"play_sound_effect_from_library"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_xfjkc"]
+resource_name = "magic"
+length = 9.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 5, 4]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StateMachine/Stone_circle")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"summonStoneCircle"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Magic:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.6, 1.8, 1.5, 1), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MagicSound")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["magic"],
+"method": &"play_sound_effect_from_library"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_u4yjj"]
+resource_name = "move"
+length = 0.35
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_uojy7"]
+resource_name = "summon"
+length = 3.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [5, 6, 5]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StateMachine/Summon")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"summonSnakes"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_p2ten"]
+resource_name = "dash"
+length = 0.7
+step = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.55, 0.6, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [7, 8, 9, 10, 9, 8, 7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordHitbox/SwordShape:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a78yn"]
+_data = {
+&"RESET": SubResource("Animation_kkh13"),
+&"appear": SubResource("Animation_vr6e8"),
+&"dash": SubResource("Animation_y4yk6"),
+&"die": SubResource("Animation_po0w4"),
+&"idle": SubResource("Animation_17pf7"),
+&"laser": SubResource("Animation_l8ltl"),
+&"magic": SubResource("Animation_xfjkc"),
+&"move": SubResource("Animation_u4yjj"),
+&"summon": SubResource("Animation_uojy7"),
+&"sword": SubResource("Animation_p2ten")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uttb2"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 7
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_ulssc"]
+offsets = PackedFloat32Array(0.00367647, 0.319853, 0.702326, 1)
+colors = PackedColorArray(0.74, 0.74, 0.74, 1, 0.56, 0.56, 0.56, 1, 0.65, 0.65, 0.65, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_b38a0"]
+gradient = SubResource("Gradient_ulssc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_70cxj"]
+spread = 85.0
+flatness = 1.0
+initial_velocity_min = 700.0
+initial_velocity_max = 800.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_b38a0")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s62wi"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 7
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_hooiw"]
+offsets = PackedFloat32Array(0.00367647, 0.308511, 0.685345, 1)
+colors = PackedColorArray(0.366702, 0.72121, 0, 1, 0.24119, 0.637862, 0.757375, 1, 0.00186969, 0.260344, 0.923251, 1, 0, 0.640054, 0.35301, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5aeol"]
+gradient = SubResource("Gradient_hooiw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_co8ia"]
+emission_shape = 1
+emission_sphere_radius = 84.93
+spread = 20.0
+flatness = 1.0
+initial_velocity_min = 70.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_5aeol")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="Curve" id="Curve_c1gay"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.506897, 2), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_ematn"]
+colors = PackedColorArray(0.51, 0.51, 0.51, 1, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_bmg41"]
+colors = PackedColorArray(1, 1, 1, 0, 0.5494, 0.66397, 0.67, 1)
+
+[sub_resource type="Resource" id="Resource_dtcey"]
+script = ExtResource("6_0ie04")
+Tag = "magic"
+stream = ExtResource("29_kf7kh")
+
+[sub_resource type="Resource" id="Resource_35e57"]
+script = ExtResource("5_64g5d")
+sound_effects = Array[ExtResource("6_0ie04")]([SubResource("Resource_dtcey")])
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0oofx"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_gvhc5"]
+offsets = PackedFloat32Array(0, 0.101852, 0.365741)
+colors = PackedColorArray(1, 1, 1, 0.368627, 1, 1, 1, 0.239216, 1, 1, 1, 0)
+
+[node name="Medusa" type="CharacterBody2D" unique_id=228265154 node_paths=PackedStringArray("sword_hitbox", "laser_hitbox", "dash_hitbox", "state_machine", "sprite", "hitbox", "stats", "damage_popup", "iframe_timer", "hitbox_iframe", "blood_particles")]
+material = SubResource("ShaderMaterial_kvqus")
+scale = Vector2(2, 2)
+collision_layer = 4
+script = ExtResource("1_gsdjv")
+sword_hitbox = NodePath("SwordHitbox")
+laser_hitbox = NodePath("LaserOrigin/LaserHitbox")
+dash_hitbox = NodePath("DashHitbox")
+state_machine = NodePath("StateMachine")
+boss = true
+sprite = NodePath("Sprite2D")
+hitbox = NodePath("Hitbox")
+stats = NodePath("EnemyStats")
+damage_popup = NodePath("DamagePopup")
+iframe_timer = NodePath("Timer")
+hitbox_iframe = NodePath("Hitbox")
+blood_particles = NodePath("BloodDamage")
+
+[node name="EnemyStats" type="Node" parent="." unique_id=492977646]
+script = ExtResource("2_vomdi")
+enemy_name = "MEDUSA"
+LV = 15
+HP = 2000
+ATK = 50
+DEF = 10
+RES = 25
+EXP = 1500
+weaknesses = Array[int]([2, 3])
+tolerances = Array[int]([1, 7, 6, 12])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=514738193]
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_ftvva")
+hframes = 5
+vframes = 4
+
+[node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=466273216]
+visible = false
+position = Vector2(-8.25, 4.25)
+shape = SubResource("RectangleShape2D_5nnb1")
+
+[node name="Timer" type="Timer" parent="." unique_id=1210960861]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=241815416]
+collision_layer = 0
+collision_mask = 2
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox" unique_id=363544246]
+visible = false
+position = Vector2(-4.25, 11.5)
+shape = SubResource("RectangleShape2D_x1ylr")
+
+[node name="Vision" type="Area2D" parent="." unique_id=1865640636]
+collision_layer = 0
+collision_mask = 2
+
+[node name="VisionShape" type="CollisionShape2D" parent="Vision" unique_id=574625756]
+visible = false
+position = Vector2(22.5, -50.25)
+shape = SubResource("RectangleShape2D_e6cgv")
+
+[node name="SwordHitbox" type="Area2D" parent="." unique_id=389083268]
+collision_layer = 4
+collision_mask = 2
+
+[node name="SwordShape" type="CollisionShape2D" parent="SwordHitbox" unique_id=1654896216]
+visible = false
+position = Vector2(27.5, -18.5)
+shape = SubResource("RectangleShape2D_iexoe")
+disabled = true
+
+[node name="DashHitbox" type="Area2D" parent="." unique_id=1712617169]
+collision_layer = 4
+collision_mask = 2
+
+[node name="DashShape" type="CollisionShape2D" parent="DashHitbox" unique_id=256999988]
+visible = false
+position = Vector2(0, 12.875)
+shape = SubResource("RectangleShape2D_ws48m")
+disabled = true
+
+[node name="LaserOrigin" type="Node2D" parent="." unique_id=355641821]
+position = Vector2(6.5, -23.5)
+
+[node name="LaserHitbox" type="Area2D" parent="LaserOrigin" unique_id=533360123]
+position = Vector2(0, 22.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="LaserShape" type="CollisionShape2D" parent="LaserOrigin/LaserHitbox" unique_id=162137322]
+visible = false
+position = Vector2(300, -22.5)
+shape = SubResource("RectangleShape2D_anh8d")
+disabled = true
+
+[node name="PolyphonicAudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1095142962]
+volume_db = -7.0
+script = ExtResource("3_3m0ml")
+audio_library = SubResource("Resource_umnkv")
+
+[node name="BloodDamage" type="CPUParticles2D" parent="." unique_id=649379581]
+emitting = false
+amount = 12
+lifetime = 0.75
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 13.07
+spread = 96.75
+gravity = Vector2(0, 250)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+scale_amount_curve = SubResource("Curve_va3vl")
+color = Color(0.579254, 2.4306e-06, 4.81308e-08, 1)
+color_ramp = SubResource("Gradient_5pg3w")
+
+[node name="DamagePopup" type="Marker2D" parent="." unique_id=1035147481]
+position = Vector2(0, -31.5)
+script = ExtResource("4_f68lk")
+damage_node = ExtResource("5_vl7nl")
+
+[node name="StateMachine" type="Node" parent="." unique_id=51960956 node_paths=PackedStringArray("initial_state", "player", "animation")]
+script = ExtResource("19_bbwiy")
+initial_state = NodePath("Spawn")
+player = NodePath("..")
+animation = NodePath("../AnimationPlayer")
+
+[node name="Spawn" type="Node" parent="StateMachine" unique_id=677094385 node_paths=PackedStringArray("vision")]
+script = ExtResource("7_bfexr")
+vision = NodePath("../../Vision")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=167028280 node_paths=PackedStringArray("idle_timer")]
+script = ExtResource("8_ij2bj")
+idle_duration_time = 0.7
+idle_duration_offset = 0.2
+idle_timer = NodePath("Duration")
+speed = 20.0
+
+[node name="Duration" type="Timer" parent="StateMachine/Idle" unique_id=1781341091]
+
+[node name="Sword" type="Node" parent="StateMachine" unique_id=872911559]
+script = ExtResource("9_igd4c")
+
+[node name="Beam" type="Node" parent="StateMachine" unique_id=1809715459]
+script = ExtResource("10_s3igb")
+
+[node name="Summon" type="Node" parent="StateMachine" unique_id=1424421730 node_paths=PackedStringArray("snake_timer")]
+script = ExtResource("12_slqe2")
+snake_scene = ExtResource("13_6vr2n")
+snake_flying_random_velocity = Vector2(300, -100)
+snake_spawning_point = Vector2(-42, -35)
+snake_timer = NodePath("SnakeInterval")
+
+[node name="SnakeInterval" type="Timer" parent="StateMachine/Summon" unique_id=520352913]
+wait_time = 0.1
+one_shot = true
+
+[node name="Stone_circle" type="Node" parent="StateMachine" unique_id=533670760]
+script = ExtResource("13_eq2aj")
+stone_circle_scene = ExtResource("25_ij3d6")
+
+[node name="Dying" type="Node" parent="StateMachine" unique_id=1911537664]
+script = ExtResource("27_g4cgq")
+medusa_statue_scene = ExtResource("28_36aiq")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=552042682]
+script = ExtResource("26_tmq2m")
+red_spark_scene = ExtResource("27_bqh4w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1274746042]
+libraries/ = SubResource("AnimationLibrary_a78yn")
+
+[node name="LaserEffect" type="GPUParticles2D" parent="." unique_id=880893601]
+z_index = 20
+material = SubResource("CanvasItemMaterial_uttb2")
+position = Vector2(6.5, -24)
+rotation = 1.22173
+emitting = false
+amount = 200
+texture = ExtResource("16_rfqid")
+lifetime = 1.5
+one_shot = true
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_70cxj")
+
+[node name="DashEffect" type="GPUParticles2D" parent="." unique_id=1617888256]
+z_index = -1
+material = SubResource("CanvasItemMaterial_s62wi")
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 60
+texture = ExtResource("16_rfqid")
+lifetime = 0.4
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_co8ia")
+
+[node name="Magic" type="CPUParticles2D" parent="." unique_id=1195170818]
+emitting = false
+amount = 36
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(30, 30)
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, -60)
+angular_velocity_max = 100.0
+radial_accel_max = 30.0
+scale_amount_curve = SubResource("Curve_c1gay")
+color = Color(2, 2, 1, 1)
+color_ramp = SubResource("Gradient_ematn")
+color_initial_ramp = SubResource("Gradient_bmg41")
+
+[node name="MagicSound" type="AudioStreamPlayer2D" parent="." unique_id=1320578959]
+script = ExtResource("3_3m0ml")
+audio_library = SubResource("Resource_35e57")
+
+[node name="DeathDebris" type="CPUParticles2D" parent="." unique_id=597884215]
+z_index = 7
+material = SubResource("CanvasItemMaterial_0oofx")
+position = Vector2(-8, 4.5)
+emitting = false
+amount = 250
+texture = ExtResource("32_elr24")
+lifetime = 2.0
+one_shot = true
+emission_shape = 1
+emission_sphere_radius = 29.13
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+color_ramp = SubResource("Gradient_gvhc5")
+anim_speed_min = 2.0
+anim_speed_max = 2.0
+
+[connection signal="area_entered" from="Vision" to="StateMachine/Spawn" method="_on_vision_area_entered"]

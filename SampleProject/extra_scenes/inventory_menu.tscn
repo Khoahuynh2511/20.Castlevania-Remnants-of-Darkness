@@ -1,0 +1,5343 @@
+[gd_scene format=3 uid="uid://b4f2sbjwt3lf7"]
+
+[ext_resource type="Script" uid="uid://diuvo1esc2muf" path="res://SampleProject/Scripts/System/inventory_menu.gd" id="1_7csjs"]
+[ext_resource type="Script" uid="uid://bv52p3eqpudco" path="res://SampleProject/Scripts/System/MenuStateMachine.gd" id="2_4vawb"]
+[ext_resource type="Script" uid="uid://xjdq7xct8ftj" path="res://SampleProject/Scripts/System/Menu/Main.gd" id="3_jim0d"]
+[ext_resource type="Shader" uid="uid://diku0uk4in6gs" path="res://SampleProject/Shaders/aura.gdshader" id="4_7hdkx"]
+[ext_resource type="FontFile" uid="uid://c8ub0nincslom" path="res://assets/sprites/Font/SotN.ttf" id="4_awnik"]
+[ext_resource type="Script" uid="uid://cmi4axrbw5ftx" path="res://SampleProject/Scripts/System/menuButtons.gd" id="6_du6jk"]
+[ext_resource type="Script" uid="uid://jg6jw4e4n33d" path="res://SampleProject/Scripts/MenuButtons.gd" id="6_r83iq"]
+[ext_resource type="Script" uid="uid://db2g34ep3sicd" path="res://SampleProject/Scripts/System/menu_sounds.gd" id="7_6qbgg"]
+[ext_resource type="FontFile" uid="uid://bkqeydh4cq86s" path="res://assets/sprites/Font/McMillen.ttf" id="8_vu1np"]
+[ext_resource type="Texture2D" uid="uid://ckawrlh3aage6" path="res://assets/images/HectorProfile.png" id="9_1idha"]
+[ext_resource type="FontFile" uid="uid://crx7ffu3a78bi" path="res://assets/sprites/Font/SotNMonospace.ttf" id="9_6pgav"]
+[ext_resource type="Script" uid="uid://bl7cbt2b6fbm1" path="res://SampleProject/Scripts/System/Menu/Closed.gd" id="9_jcvgn"]
+[ext_resource type="Script" uid="uid://o0uxsdxy5fxd" path="res://SampleProject/Scripts/soundEffect.gd" id="9_rjh3h"]
+[ext_resource type="Script" uid="uid://brvfrvusnnj8w" path="res://SampleProject/Scripts/System/Menu/Equip.gd" id="10_fvj6d"]
+[ext_resource type="FontFile" uid="uid://chxn05h5dsxi2" path="res://assets/sprites/Font/OldLondon.ttf" id="10_ndwun"]
+[ext_resource type="Script" uid="uid://b5gnxt3hbcsuc" path="res://SampleProject/Scripts/System/Menu/EquipButtons.gd" id="11_08wtv"]
+[ext_resource type="FontFile" uid="uid://cm6bf6lrkmmyh" path="res://assets/sprites/Font/McMillenBold.ttf" id="11_op056"]
+[ext_resource type="Texture2D" uid="uid://c2l6d0sowxme7" path="res://assets/sprites/Items/InventoryIcons/Inventory_255.png" id="11_qotuu"]
+[ext_resource type="Script" uid="uid://dmyhxwhs16cot" path="res://SampleProject/Scripts/System/equip_list.gd" id="12_7vum4"]
+[ext_resource type="Texture2D" uid="uid://o847yl7lsxpe" path="res://assets/sprites/HUD/InGameHUD/Health.png" id="12_33jpi"]
+[ext_resource type="Script" uid="uid://c67efb1v38jjl" path="res://SampleProject/Scripts/System/devil_menu.gd" id="12_kdyk3"]
+[ext_resource type="AudioStream" uid="uid://8ki0ee60uegc" path="res://assets/sounds/Menu/Denied.MP3" id="12_n8w3b"]
+[ext_resource type="Texture2D" uid="uid://sxtc4unu2010" path="res://assets/sprites/InnocentDevils/Fairy/fairy.png" id="12_nt5t6"]
+[ext_resource type="Script" uid="uid://bc7tlcx7fshwm" path="res://SampleProject/Scripts/System/Menu/DevilButtons.gd" id="13_6r6nx"]
+[ext_resource type="Script" uid="uid://1vp87s3hhyhn" path="res://SampleProject/Scripts/System/weapon.gd" id="13_bqrf5"]
+[ext_resource type="FontFile" uid="uid://bq6buh6ugnknk" path="res://assets/sprites/Font/WOOJOOAIDP.ttf" id="13_hj8or"]
+[ext_resource type="Texture2D" uid="uid://c0vht0ktmkbou" path="res://assets/sprites/HUD/InGameHUD/MPBars/Mana.png" id="13_jjf0d"]
+[ext_resource type="Texture2D" uid="uid://cg6xqwlb4rrii" path="res://assets/sprites/InnocentDevils/Fairy/fairywings.png" id="13_vluw8"]
+[ext_resource type="FontFile" uid="uid://ma2njl02pxj6" path="res://assets/sprites/Font/Olondona.otf" id="14_by7ny"]
+[ext_resource type="Texture2D" uid="uid://dvhm565w0bkyu" path="res://assets/sprites/Items/InventoryIcons/Inventory_387.png" id="14_e4g1x"]
+[ext_resource type="Script" uid="uid://lg28qastpfnk" path="res://SampleProject/Scripts/menuLabels.gd" id="14_y3mt3"]
+[ext_resource type="Script" uid="uid://bgdmyd8cnclkh" path="res://SampleProject/Scripts/System/weapon_compendium.gd" id="15_p7f3h"]
+[ext_resource type="Texture2D" uid="uid://cseu7ufwso435" path="res://assets/sprites/HUD/Menu/MenuButton.png" id="16_5uytn"]
+[ext_resource type="Texture2D" uid="uid://ccj2k1he5hhe7" path="res://assets/sprites/Items/InventoryIcons/Inventory_254.png" id="16_t72so"]
+[ext_resource type="Script" uid="uid://c4ajusmtievi" path="res://SampleProject/Scripts/System/Menu/Items.gd" id="19_l3hae"]
+[ext_resource type="Script" uid="uid://burr6r55dfd1e" path="res://SampleProject/Scripts/System/Menu/itemButtons.gd" id="21_dn7ys"]
+[ext_resource type="Script" uid="uid://c600703jt07q4" path="res://SampleProject/Scripts/System/item_list.gd" id="22_4xjdf"]
+[ext_resource type="Script" uid="uid://c7n0ot24tyx5k" path="res://SampleProject/Scripts/System/skill_menu.gd" id="23_xewwx"]
+[ext_resource type="Script" uid="uid://dxqym7f1nvkmk" path="res://SampleProject/Scripts/System/Menu/Skills.gd" id="24_txscp"]
+[ext_resource type="Script" uid="uid://c8movixc3pc7b" path="res://SampleProject/Scripts/AudioLibrary.gd" id="26_vtso6"]
+[ext_resource type="Texture2D" uid="uid://ga8ynw0tyb5d" path="res://assets/sprites/HUD/Menu/EquipSlot.png" id="26_wptdd"]
+[ext_resource type="AudioStream" uid="uid://k0xc30ehu3h8" path="res://assets/sounds/Menu/HPItem.MP3" id="29_h17r3"]
+[ext_resource type="Texture2D" uid="uid://y13sdm3voch4" path="res://assets/sprites/Weapons/Swords/Short Sword/Short_Sword_icon_new.png" id="29_wmt0a"]
+[ext_resource type="Script" uid="uid://d1ldq1md6cv5h" path="res://SampleProject/Scripts/System/Menu/RichTextEffectVAlign.gd" id="30_itkm0"]
+[ext_resource type="Script" uid="uid://diy6tlfq0jpgk" path="res://SampleProject/Scripts/System/Menu/ButtonTextEffect.gd" id="30_m47lu"]
+[ext_resource type="Script" uid="uid://dhtgbq716ur1h" path="res://SampleProject/Scripts/System/summon_menu.gd" id="33_8wvtw"]
+[ext_resource type="Script" uid="uid://c0krk05gli8v1" path="res://SampleProject/Scripts/System/Menu/SummonButtons.gd" id="33_qfkoi"]
+[ext_resource type="Script" uid="uid://0eu16g6si83v" path="res://SampleProject/Scripts/System/options_menu.gd" id="39_fbvxh"]
+[ext_resource type="Texture2D" uid="uid://dtyoud2v5t5ao" path="res://assets/sprites/HUD/Buttons/Back.png" id="39_lm186"]
+[ext_resource type="Texture2D" uid="uid://cxhoxuk5ouguu" path="res://assets/sprites/HUD/Buttons/Forward.png" id="40_3pvl0"]
+[ext_resource type="Texture2D" uid="uid://luqdke6sk2i3" path="res://assets/sprites/HUD/Buttons/RightStick.png" id="40_7y7h1"]
+[ext_resource type="Script" uid="uid://bdldbfg27tdje" path="res://SampleProject/Scripts/System/Menu/option_buttons.gd" id="40_tk7lc"]
+[ext_resource type="Texture2D" uid="uid://p30gqbuy6e5q" path="res://assets/sprites/HUD/Containers/DialogueBox/Crop.png" id="41_fe5db"]
+[ext_resource type="Texture2D" uid="uid://dfhbi1p3w6noo" path="res://assets/sprites/HUD/WeaponLevels/Sword.png" id="41_iem5b"]
+[ext_resource type="Texture2D" uid="uid://bong8gmt6hw0q" path="res://assets/sprites/HUD/WeaponLevels/Greatsword.png" id="42_dvgxg"]
+[ext_resource type="Texture2D" uid="uid://xm72q0nsbqu3" path="res://assets/sprites/HUD/Buttons/Down.png" id="43_5ev2a"]
+[ext_resource type="Texture2D" uid="uid://bllvk6t7gf425" path="res://assets/sprites/HUD/WeaponLevels/Axe.png" id="43_rrve7"]
+[ext_resource type="Texture2D" uid="uid://bfxgefahhvb23" path="res://assets/sprites/HUD/Buttons/Up.png" id="44_dqurr"]
+[ext_resource type="Texture2D" uid="uid://ci5l6sem44iic" path="res://assets/sprites/HUD/WeaponLevels/Spear.png" id="44_of820"]
+[ext_resource type="Texture2D" uid="uid://clbclhhyna3mo" path="res://assets/sprites/HUD/WeaponLevels/Knuckles.png" id="45_3b32h"]
+[ext_resource type="Texture2D" uid="uid://04nfu7yqt655" path="res://assets/sprites/HUD/Buttons/Square.png" id="45_f1q7q"]
+[ext_resource type="Texture2D" uid="uid://bub8pv7d3ygqq" path="res://assets/sprites/HUD/Buttons/Cross.png" id="46_apl21"]
+[ext_resource type="Script" uid="uid://cfxl1fcljybf3" path="res://SampleProject/Scripts/System/Menu/InvCombine.gd" id="47_2nqhj"]
+[ext_resource type="Texture2D" uid="uid://df3r78tr52cd6" path="res://assets/sprites/HUD/Buttons/Circle.png" id="47_5tm2s"]
+[ext_resource type="Script" uid="uid://bjwwwtr843ve6" path="res://SampleProject/Scripts/System/Menu/CombineButtons.gd" id="48_etb2t"]
+[ext_resource type="Texture2D" uid="uid://dg4l11144v0c8" path="res://assets/sprites/HUD/Buttons/Triangle.png" id="48_nxlbw"]
+[ext_resource type="Script" uid="uid://da2qi7oepn7mp" path="res://SampleProject/Scripts/System/Menu/Menu.gd" id="48_sp8v3"]
+[ext_resource type="Texture2D" uid="uid://olj2gbgqp3jo" path="res://assets/sprites/HUD/Buttons/L1.png" id="49_px0ct"]
+[ext_resource type="Texture2D" uid="uid://d1l7cik71qhqi" path="res://assets/sprites/HUD/Buttons/R1.png" id="50_ah0io"]
+[ext_resource type="Texture2D" uid="uid://cpl4ojot08g5x" path="res://assets/sprites/Items/InventoryIcons/Inventory_152.png" id="50_yhbm7"]
+[ext_resource type="Texture2D" uid="uid://dfrygpb4tnhda" path="res://assets/sprites/HUD/Buttons/Options.png" id="51_voiot"]
+[ext_resource type="Texture2D" uid="uid://krdtf7rdenp4" path="res://assets/sprites/HUD/Buttons/Select.png" id="52_nmcq0"]
+[ext_resource type="Texture2D" uid="uid://cgcoj5eo7vehf" path="res://assets/sprites/HUD/Menu/New.png" id="53_alrji"]
+[ext_resource type="Texture2D" uid="uid://dxdefq0sl6148" path="res://assets/sprites/HUD/Buttons/L2.png" id="53_ij3vk"]
+[ext_resource type="Script" uid="uid://cleptkjw23hpj" path="res://SampleProject/Scripts/System/Menu/InvHints.gd" id="54_nkih0"]
+[ext_resource type="Script" uid="uid://cea2wd677vq2g" path="res://SampleProject/Scripts/System/Menu/HintButtons.gd" id="55_v1gb1"]
+[ext_resource type="AudioStream" uid="uid://cpi3vmsn423y2" path="res://assets/sounds/Menu/MPHeal.MP3" id="61_xj8br"]
+[ext_resource type="AudioStream" uid="uid://c01e5tvpp3805" path="res://assets/sounds/Menu/OpenMenu.WAV" id="67_0rdd3"]
+[ext_resource type="AudioStream" uid="uid://d0e646nkdhatc" path="res://assets/sounds/Menu/Confirm.wav" id="67_47uwl"]
+[ext_resource type="Texture2D" uid="uid://deidqvq0n8mto" path="res://assets/sprites/HUD/Buttons/R2.png" id="68_pjwjw"]
+[ext_resource type="AudioStream" uid="uid://ciixnwaj2l7s7" path="res://assets/sounds/Menu/Cursor.wav" id="69_lm2yr"]
+[ext_resource type="Texture2D" uid="uid://dmxxcbkoktm32" path="res://assets/sprites/HUD/Containers/DialogueBox/Crop3.png" id="70_nf135"]
+[ext_resource type="Script" uid="uid://cujthn6b6eg68" path="res://SampleProject/Scripts/System/Menu/InvBestiary.gd" id="71_jsfmf"]
+[ext_resource type="AudioStream" uid="uid://c4km2ifd4on38" path="res://assets/sounds/Menu/Back.WAV" id="72_o0sxe"]
+[ext_resource type="Texture2D" uid="uid://do2lvlkgmwswm" path="res://assets/sprites/Items/InventoryIcons/Inventory_312.png" id="73_b0muq"]
+[ext_resource type="Texture2D" uid="uid://cf258lfi3stud" path="res://assets/sprites/Items/InventoryIcons/Inventory_295.png" id="74_u2uhr"]
+[ext_resource type="AudioStream" uid="uid://bk3yytbku0xg2" path="res://assets/sounds/Menu/PopUp.MP3" id="78_vmt14"]
+[ext_resource type="AudioStream" uid="uid://df5y67suewgce" path="res://assets/sounds/Menu/CombineItem.MP3" id="79_7mq7x"]
+
+[sub_resource type="Animation" id="Animation_jhpsa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display/BlackBackground:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../PolyphonicMenuAudio:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-80.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Display/BlackBackground/AnimatedBackground:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3h4y3"]
+resource_name = "fade"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display/BlackBackground:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../PolyphonicMenuAudio:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-10.0, -80.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Display/BlackBackground/AnimatedBackground:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0333333, 0.233333, 0.433333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../OpenMenuAudio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["open"],
+"method": &"play_sound_effect_from_library"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ajekb"]
+resource_name = "fade_resume"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display/BlackBackground:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../PolyphonicMenuAudio:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-10.0, -80.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.533333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"resumeGame"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Display/BlackBackground/AnimatedBackground:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333, 0.233333, 0.433333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gvbh1"]
+_data = {
+&"RESET": SubResource("Animation_jhpsa"),
+&"fade": SubResource("Animation_3h4y3"),
+&"fade_resume": SubResource("Animation_ajekb")
+}
+
+[sub_resource type="Gradient" id="Gradient_hxamm"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2d6gn"]
+gradient = SubResource("Gradient_hxamm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_m5jc5"]
+noise_type = 2
+frequency = 0.0071
+fractal_type = 3
+fractal_lacunarity = 3.0
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hetj2"]
+noise = SubResource("FastNoiseLite_m5jc5")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_633ty"]
+shader = ExtResource("4_7hdkx")
+shader_parameter/n = SubResource("NoiseTexture2D_hetj2")
+shader_parameter/min_intensity = 0.7
+shader_parameter/max_intensity = 1.0
+shader_parameter/speed_x = 100.0
+shader_parameter/speed_y = 5.0
+shader_parameter/fade_start = 0.2
+shader_parameter/fade_end = 1.0
+
+[sub_resource type="Gradient" id="Gradient_ehr0e"]
+offsets = PackedFloat32Array(0.00763359, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dwbrd"]
+gradient = SubResource("Gradient_ehr0e")
+width = 256
+height = 256
+
+[sub_resource type="Theme" id="Theme_o5871"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_0pw8i"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_s3rfh"]
+default_font = ExtResource("10_ndwun")
+default_font_size = 48
+
+[sub_resource type="Gradient" id="Gradient_xhpv5"]
+offsets = PackedFloat32Array(0, 0.210332, 0.324723, 0.549815, 0.690037, 1)
+colors = PackedColorArray(1, 0.942532, 0.874097, 1, 0.604822, 0.533722, 0.42704, 1, 0.407233, 0.329318, 0.203511, 1, 0.792068, 0.661829, 0.45486, 1, 0.422825, 0.326634, 0.168349, 1, 0.227339, 0.143218, 6.01634e-08, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kna7c"]
+gradient = SubResource("Gradient_xhpv5")
+width = 32
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_qd4hr"]
+default_font = ExtResource("11_op056")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_6cnc5"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.825069, 0.772398, 0, 1, 0.999375, 0.868251, 7.70092e-07, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gwmgf"]
+gradient = SubResource("Gradient_6cnc5")
+width = 250
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_882sy"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_h7xv8"]
+colors = PackedColorArray(0.118581, 0.118581, 0.118581, 1, 0.419813, 0.419813, 0.419813, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xtlt0"]
+gradient = SubResource("Gradient_h7xv8")
+width = 5
+height = 3
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_f81f2"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.825069, 0.772398, 0, 1, 0.999375, 0.868251, 7.70092e-07, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gnau5"]
+gradient = SubResource("Gradient_f81f2")
+width = 250
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_s4k03"]
+offsets = PackedFloat32Array(0, 0.250923, 0.545802, 1)
+colors = PackedColorArray(0.634397, 0.753086, 1, 1, 0.600464, 0.9306, 1, 1, 0.234167, 0.169173, 1, 1, 0.282645, 0.610606, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ol4uy"]
+gradient = SubResource("Gradient_s4k03")
+width = 250
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_1kecq"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_7xs6h"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(0.706391, 0.761794, 0.819929, 1, 0.888787, 0.862144, 0.861713, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_85ajc"]
+gradient = SubResource("Gradient_7xs6h")
+width = 300
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_e7daa"]
+default_font = ExtResource("14_by7ny")
+default_font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q5q0w"]
+bg_color = Color(0.339735, 6.22692e-07, 1.08294e-07, 1)
+corner_detail = 1
+
+[sub_resource type="Animation" id="Animation_bakdg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../PolyphonicMenuAudio:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-80.0]
+}
+
+[sub_resource type="Animation" id="Animation_q00fv"]
+resource_name = "change"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 0.166667, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xuig2"]
+_data = {
+&"RESET": SubResource("Animation_bakdg"),
+&"change": SubResource("Animation_q00fv")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0c86"]
+content_margin_top = 50.0
+texture = ExtResource("41_fe5db")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="Theme" id="Theme_ubd1q"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxlv2"]
+bg_color = Color(0.843137, 0, 0.12549, 0)
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_gcc0r"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06wc2"]
+bg_color = Color(0.339735, 6.22692e-07, 1.08294e-07, 1)
+corner_detail = 1
+
+[sub_resource type="Gradient" id="Gradient_qbs4a"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.985428, 0.908494, 1, 0.596088, 0.468524, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yh4jq"]
+gradient = SubResource("Gradient_qbs4a")
+width = 250
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Animation" id="Animation_ce4rh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_cg6yq"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_himjo"]
+_data = {
+&"RESET": SubResource("Animation_ce4rh"),
+&"idle": SubResource("Animation_cg6yq")
+}
+
+[sub_resource type="Animation" id="Animation_4qst1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wings:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_fjmrg"]
+resource_name = "idle"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wings:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tp124"]
+_data = {
+&"RESET": SubResource("Animation_4qst1"),
+&"idle": SubResource("Animation_fjmrg")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ea2r"]
+
+[sub_resource type="Theme" id="Theme_pwypc"]
+default_font = ExtResource("4_awnik")
+default_font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2w5a"]
+bg_color = Color(0.341176, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_4l5ar"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_pws06"]
+default_font = ExtResource("13_hj8or")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_j428y"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amko3"]
+bg_color = Color(0.339734, 2.97809e-06, 1.63645e-06, 1)
+corner_detail = 1
+
+[sub_resource type="Resource" id="Resource_ruwk0"]
+script = ExtResource("13_bqrf5")
+weapon_name = "Short Sword"
+weapon_description = "A common sword, not really good due to its poor range."
+ATK = 5
+icon = ExtResource("14_e4g1x")
+
+[sub_resource type="Resource" id="Resource_s8k7j"]
+script = ExtResource("15_p7f3h")
+Weapon_Compendium = Array[ExtResource("13_bqrf5")]([SubResource("Resource_ruwk0")])
+
+[sub_resource type="Theme" id="Theme_hr12r"]
+default_font = ExtResource("4_awnik")
+default_font_size = 16
+
+[sub_resource type="Theme" id="Theme_s5yqm"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_ro5kl"]
+default_font = ExtResource("14_by7ny")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_y5k02"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3vv3o"]
+gradient = SubResource("Gradient_y5k02")
+width = 150
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Animation" id="Animation_khk0n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kl0ui"]
+resource_name = "blur"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.2, 0.333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_41rsd"]
+resource_name = "change"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0666667, 0.166667, 0.266667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cuwo4"]
+_data = {
+&"RESET": SubResource("Animation_khk0n"),
+&"blur": SubResource("Animation_kl0ui"),
+&"change": SubResource("Animation_41rsd")
+}
+
+[sub_resource type="Theme" id="Theme_ic6tr"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_lj5n3"]
+default_font = ExtResource("11_op056")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vl8s6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_urtv8"]
+bg_color = Color(0.341176, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_uwbuc"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4v5uf"]
+bg_color = Color(0.341176, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_t4ucm"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_vyuey"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_37m4q"]
+script = ExtResource("30_itkm0")
+
+[sub_resource type="Gradient" id="Gradient_wfdfl"]
+colors = PackedColorArray(0.611248, 0, 0.0458476, 1, 0.368089, 0.0797996, 2.40654e-08, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qg52y"]
+gradient = SubResource("Gradient_wfdfl")
+fill = 1
+fill_from = Vector2(0.529915, 0.495726)
+fill_to = Vector2(0.0042735, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1qicg"]
+texture = SubResource("GradientTexture2D_qg52y")
+texture_margin_left = 5.0
+texture_margin_right = 10.0
+
+[sub_resource type="Theme" id="Theme_w0cua"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_27b20"]
+colors = PackedColorArray(0, 0, 0, 1, 0.237539, 0.237539, 0.237539, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qdvbm"]
+gradient = SubResource("Gradient_27b20")
+width = 58
+height = 75
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.495793, 0)
+
+[sub_resource type="Gradient" id="Gradient_wr45s"]
+colors = PackedColorArray(0.397482, 5.53504e-07, 1.68458e-07, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1au88"]
+gradient = SubResource("Gradient_wr45s")
+width = 58
+height = 75
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.495793, 0)
+
+[sub_resource type="Theme" id="Theme_ontfa"]
+default_font = ExtResource("11_op056")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_mojyw"]
+colors = PackedColorArray(0.360928, 0.0919866, 0, 1, 0.946124, 0.230377, 1.92523e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sj8yc"]
+gradient = SubResource("Gradient_mojyw")
+width = 58
+height = 75
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.495793, 0)
+
+[sub_resource type="Gradient" id="Gradient_ovl41"]
+colors = PackedColorArray(0.146622, 2.02149e-05, 0.580213, 1, 0.216165, 0.357794, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tacj3"]
+gradient = SubResource("Gradient_ovl41")
+width = 58
+height = 75
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.495793, 0)
+
+[sub_resource type="Gradient" id="Gradient_tufri"]
+colors = PackedColorArray(0, 0.244402, 0.0927347, 1, 0, 0.793319, 0.461475, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_np72q"]
+gradient = SubResource("Gradient_tufri")
+width = 58
+height = 75
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.495793, 0)
+
+[sub_resource type="Gradient" id="Gradient_31vvj"]
+colors = PackedColorArray(0.223417, 0.202306, 2.40654e-08, 1, 0.840122, 0.629519, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5u56e"]
+gradient = SubResource("Gradient_31vvj")
+width = 58
+height = 75
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0.495793, 0)
+
+[sub_resource type="Theme" id="Theme_dvff1"]
+default_font = ExtResource("14_by7ny")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_nw0lr"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4r7e6"]
+bg_color = Color(0.460255, 0.0321844, 2.40654e-08, 1)
+
+[sub_resource type="Theme" id="Theme_acxt3"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dss61"]
+bg_color = Color(0.604432, 0, 0.0515223, 1)
+
+[sub_resource type="Theme" id="Theme_i1ekd"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l5xej"]
+content_margin_top = 20.0
+texture = ExtResource("41_fe5db")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_baad0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkhbn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_122ij"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3vi7n"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qrma6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d3qgg"]
+
+[sub_resource type="Animation" id="Animation_4lu0p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CraftLight:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CraftPanel:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CraftPanel/CraftElements/CraftText:visible_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CraftPanel/CraftElements/CraftIcon:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../CraftParticles:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../CraftLight:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_f20q8"]
+resource_name = "close_craft"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CraftPanel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CraftLight:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_avfhi"]
+resource_name = "craft"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CraftPanel:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../CraftLight:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.333333, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 7.0, 7.0, 2.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CraftPanel/CraftElements/CraftText:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1, 1.43333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CraftPanel/CraftElements/CraftIcon:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.566667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../CraftParticles:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.166667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../CraftLight:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_xjvqp"]
+resource_name = "show"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5qv8n"]
+_data = {
+&"RESET": SubResource("Animation_4lu0p"),
+&"close_craft": SubResource("Animation_f20q8"),
+&"craft": SubResource("Animation_avfhi"),
+&"show": SubResource("Animation_xjvqp")
+}
+
+[sub_resource type="Gradient" id="Gradient_jyi5g"]
+offsets = PackedFloat32Array(0, 0.397683, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.301158, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7vj6e"]
+gradient = SubResource("Gradient_jyi5g")
+width = 96
+height = 96
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.512821, 0.512821)
+fill_to = Vector2(0.91453, 0.119658)
+
+[sub_resource type="Curve" id="Curve_e50mf"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1e-05, 2), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_wx3tg"]
+colors = PackedColorArray(0.281187, 0.281187, 0.281187, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q1aj5"]
+gradient = SubResource("Gradient_wx3tg")
+width = 200
+height = 20
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_22av7"]
+colors = PackedColorArray(1, 0.72549, 0.0588235, 1, 0.516901, 0.367234, 2.88785e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4qo27"]
+gradient = SubResource("Gradient_22av7")
+width = 200
+height = 20
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_0uqko"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_r37ge"]
+gradient = SubResource("Gradient_0uqko")
+
+[sub_resource type="Gradient" id="Gradient_q7qlu"]
+colors = PackedColorArray(0, 0, 0, 1, 0.00226884, 0.11899, 0.578939, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1o7wn"]
+gradient = SubResource("Gradient_q7qlu")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Theme" id="Theme_0h0bh"]
+default_font = ExtResource("14_by7ny")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_1ycwe"]
+default_font_size = 12
+
+[sub_resource type="Theme" id="Theme_pvykr"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_idane"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_4f1bd"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_n6p2h"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_673n5"]
+
+[sub_resource type="Theme" id="Theme_eojiu"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_coau3"]
+texture = ExtResource("70_nf135")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="Theme" id="Theme_phj2e"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_52x07"]
+texture = ExtResource("70_nf135")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="Theme" id="Theme_2xk5h"]
+default_font = ExtResource("14_by7ny")
+default_font_size = 32
+
+[sub_resource type="Gradient" id="Gradient_whknw"]
+offsets = PackedFloat32Array(0, 0.381679, 0.545802, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.999375, 0.868251, 7.70092e-07, 1, 0.470856, 0.367828, 0, 1, 0.744666, 0.58189, 3.85046e-07, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glct2"]
+gradient = SubResource("Gradient_whknw")
+width = 250
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Theme" id="Theme_41430"]
+default_font = ExtResource("11_op056")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_wwnqm"]
+default_font = ExtResource("8_vu1np")
+default_font_size = 32
+
+[sub_resource type="Theme" id="Theme_wbbfc"]
+default_font = ExtResource("9_6pgav")
+default_font_size = 32
+
+[sub_resource type="Resource" id="Resource_qjpvw"]
+script = ExtResource("9_rjh3h")
+Tag = "confirm"
+stream = ExtResource("67_47uwl")
+
+[sub_resource type="Resource" id="Resource_l4gp3"]
+script = ExtResource("9_rjh3h")
+Tag = "denied"
+stream = ExtResource("12_n8w3b")
+
+[sub_resource type="Resource" id="Resource_bm0x8"]
+script = ExtResource("9_rjh3h")
+Tag = "cursor"
+stream = ExtResource("69_lm2yr")
+
+[sub_resource type="Resource" id="Resource_umnlg"]
+script = ExtResource("9_rjh3h")
+Tag = "HPItem"
+stream = ExtResource("29_h17r3")
+
+[sub_resource type="Resource" id="Resource_6kmn2"]
+script = ExtResource("9_rjh3h")
+Tag = "MPItem"
+stream = ExtResource("61_xj8br")
+
+[sub_resource type="Resource" id="Resource_g5wyo"]
+script = ExtResource("9_rjh3h")
+Tag = "back"
+stream = ExtResource("72_o0sxe")
+
+[sub_resource type="Resource" id="Resource_dnocr"]
+script = ExtResource("9_rjh3h")
+Tag = "popup"
+stream = ExtResource("78_vmt14")
+
+[sub_resource type="Resource" id="Resource_6ps3m"]
+script = ExtResource("9_rjh3h")
+Tag = "combine"
+stream = ExtResource("79_7mq7x")
+
+[sub_resource type="Resource" id="Resource_qfoex"]
+script = ExtResource("26_vtso6")
+sound_effects = Array[ExtResource("9_rjh3h")]([SubResource("Resource_qjpvw"), SubResource("Resource_l4gp3"), SubResource("Resource_bm0x8"), SubResource("Resource_umnlg"), SubResource("Resource_6kmn2"), SubResource("Resource_g5wyo"), SubResource("Resource_dnocr"), SubResource("Resource_6ps3m")])
+
+[sub_resource type="Resource" id="Resource_m3lnr"]
+script = ExtResource("9_rjh3h")
+Tag = "open"
+stream = ExtResource("67_0rdd3")
+
+[sub_resource type="Resource" id="Resource_dt3v6"]
+script = ExtResource("26_vtso6")
+sound_effects = Array[ExtResource("9_rjh3h")]([SubResource("Resource_m3lnr")])
+
+[node name="InventoryMenu" type="Node" unique_id=437061096 node_paths=PackedStringArray("state_machine", "equip_slots", "reset_timer")]
+process_mode = 3
+script = ExtResource("1_7csjs")
+state_machine = NodePath("MenuStateMachine")
+equip_slots = NodePath("MenuStateMachine/Equip/Display/PanelContainer/Menu")
+reset_timer = NodePath("ResetTimer")
+metadata/_edit_vertical_guides_ = [0.0, 0.0]
+
+[node name="MenuStateMachine" type="Node" parent="." unique_id=20221066 node_paths=PackedStringArray("initial_state", "menu", "polyphonic_audio_player")]
+script = ExtResource("2_4vawb")
+initial_state = NodePath("Closed")
+menu = NodePath("..")
+polyphonic_audio_player = NodePath("../PolyphonicMenuAudio")
+
+[node name="Closed" type="Node" parent="MenuStateMachine" unique_id=1858318075 node_paths=PackedStringArray("animation")]
+script = ExtResource("9_jcvgn")
+animation = NodePath("AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Closed" unique_id=711855892]
+libraries/ = SubResource("AnimationLibrary_gvbh1")
+speed_scale = 3.0
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Closed" unique_id=958578381]
+
+[node name="BlackBackground" type="TextureRect" parent="MenuStateMachine/Closed/Display" unique_id=1138571000]
+show_behind_parent = true
+offset_right = 868.0
+offset_bottom = 480.0
+texture = SubResource("GradientTexture1D_2d6gn")
+
+[node name="AnimatedBackground" type="TextureRect" parent="MenuStateMachine/Closed/Display/BlackBackground" unique_id=80776580]
+modulate = Color(0.176471, 0, 0.4, 1)
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_633ty")
+layout_mode = 0
+offset_top = 32.0
+offset_right = 865.0
+offset_bottom = 481.0
+texture = SubResource("GradientTexture2D_dwbrd")
+flip_v = true
+
+[node name="Menu" type="Node" parent="MenuStateMachine" unique_id=338369812 node_paths=PackedStringArray("elements", "id_label", "combine_button", "bestiary_button", "MP_bar", "animation", "default_button")]
+script = ExtResource("3_jim0d")
+elements = NodePath("Display/Elements")
+id_label = NodePath("Display/Elements/InnocentDevil")
+combine_button = NodePath("Display/Menu/Combine")
+bestiary_button = NodePath("Display/Menu/Bestiary")
+MP_bar = NodePath("Display/Stats/MPBar")
+animation = NodePath("AnimationPlayer")
+default_button = NodePath("Display/Menu/Summons")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Menu" unique_id=1940979872]
+modulate = Color(0, 0, 0, 0)
+
+[node name="Elements" type="Control" parent="MenuStateMachine/Menu/Display" unique_id=989634476 node_paths=PackedStringArray("MainStatsValues", "SubStatValues", "ExperienceValues", "GoldValue", "TimeValue", "health_bar", "mana_bar", "synergy_bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 53.0
+offset_bottom = 53.0
+theme = SubResource("Theme_o5871")
+script = ExtResource("14_y3mt3")
+MainStatsValues = NodePath("../Stats/Values")
+SubStatValues = NodePath("../SubStats/SubstatsValues")
+ExperienceValues = NodePath("../Resources/Values")
+GoldValue = NodePath("../Resources/GoldValue")
+TimeValue = NodePath("TimeValue")
+health_bar = NodePath("../Stats/HPBar")
+mana_bar = NodePath("../Stats/MPBar")
+synergy_bar = NodePath("../Stats/SPBar")
+metadata/_edit_use_anchors_ = true
+
+[node name="TimeValue" type="Label" parent="MenuStateMachine/Menu/Display/Elements" unique_id=859440127]
+layout_mode = 0
+offset_left = 711.0
+offset_top = -15.0
+offset_right = 836.0
+offset_bottom = 29.0
+text = "0:00:00"
+horizontal_alignment = 2
+vertical_alignment = 1
+uppercase = true
+
+[node name="InnocentDevil" type="RichTextLabel" parent="MenuStateMachine/Menu/Display/Elements" unique_id=652435217]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 438.0
+offset_right = 931.0
+offset_bottom = 478.0
+theme = SubResource("Theme_0pw8i")
+bbcode_enabled = true
+text = "INNOCENT_DEVIL_LABEL"
+script = ExtResource("30_m47lu")
+new_text = "INNOCENT_DEVIL_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display" unique_id=677987306]
+texture_filter = 2
+offset_left = 8.0
+offset_top = 41.0
+offset_right = 550.0
+offset_bottom = 904.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_1idha")
+expand_mode = 4
+
+[node name="HectorName" type="Label" parent="MenuStateMachine/Menu/Display" unique_id=1257382889]
+clip_children = 1
+offset_left = 92.0
+offset_top = -1.0
+offset_right = 203.0
+offset_bottom = 38.0
+theme = SubResource("Theme_s3rfh")
+text = "Hector"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/HectorName" unique_id=1527838387]
+layout_mode = 0
+offset_right = 113.0
+offset_bottom = 64.0
+texture = SubResource("GradientTexture2D_kna7c")
+
+[node name="Stats" type="Control" parent="MenuStateMachine/Menu/Display" unique_id=1599116322]
+layout_mode = 3
+anchors_preset = 0
+offset_top = -54.0
+offset_right = 40.0
+offset_bottom = -14.0
+
+[node name="HP" type="Label" parent="MenuStateMachine/Menu/Display/Stats" unique_id=815097961]
+clip_children = 1
+layout_mode = 0
+offset_left = 309.0
+offset_top = 93.0
+offset_right = 356.0
+offset_bottom = 125.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_HP"
+horizontal_alignment = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Stats/HP" unique_id=1155872887]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="LV" type="Label" parent="MenuStateMachine/Menu/Display/Stats" unique_id=742404985]
+clip_children = 1
+layout_mode = 0
+offset_left = 314.0
+offset_top = 60.0
+offset_right = 376.0
+offset_bottom = 92.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_LEVEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Stats/LV" unique_id=1880989603]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="MP" type="Label" parent="MenuStateMachine/Menu/Display/Stats" unique_id=552036488]
+clip_children = 1
+layout_mode = 0
+offset_left = 314.0
+offset_top = 126.0
+offset_right = 356.0
+offset_bottom = 158.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_MP"
+horizontal_alignment = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Stats/MP" unique_id=1159137242]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="SP" type="Label" parent="MenuStateMachine/Menu/Display/Stats" unique_id=1639111097]
+clip_children = 1
+layout_mode = 0
+offset_left = 317.0
+offset_top = 159.0
+offset_right = 356.0
+offset_bottom = 191.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_SP"
+horizontal_alignment = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Stats/SP" unique_id=1958356094]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Values" type="Label" parent="MenuStateMachine/Menu/Display/Stats" unique_id=1336337889]
+layout_mode = 0
+offset_left = 375.0
+offset_top = 60.0
+offset_right = 537.0
+offset_bottom = 183.0
+theme = SubResource("Theme_882sy")
+theme_override_constants/line_spacing = 9
+text = "   1
+ 180/ 180
+ 100/ 100
+   0/   0"
+
+[node name="HPBar" type="TextureProgressBar" parent="MenuStateMachine/Menu/Display/Stats" unique_id=269317445]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 119.0
+offset_right = 354.0
+offset_bottom = 159.0
+scale = Vector2(44, 3)
+value = 100.0
+texture_under = SubResource("GradientTexture2D_xtlt0")
+texture_progress = ExtResource("12_33jpi")
+
+[node name="MPBar" type="TextureProgressBar" parent="MenuStateMachine/Menu/Display/Stats" unique_id=149493606]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 152.0
+offset_right = 354.0
+offset_bottom = 192.0
+scale = Vector2(44, 3)
+value = 100.0
+texture_under = SubResource("GradientTexture2D_xtlt0")
+texture_progress = ExtResource("13_jjf0d")
+
+[node name="SPBar" type="TextureProgressBar" parent="MenuStateMachine/Menu/Display/Stats" unique_id=224712854]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 185.0
+offset_right = 354.0
+offset_bottom = 225.0
+scale = Vector2(44, 3)
+texture_under = SubResource("GradientTexture2D_xtlt0")
+texture_progress = ExtResource("13_jjf0d")
+
+[node name="SubStats" type="Control" parent="MenuStateMachine/Menu/Display" unique_id=488959565]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -239.0
+offset_top = 105.0
+offset_right = -199.0
+offset_bottom = 145.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuStateMachine/Menu/Display/SubStats" unique_id=470102495]
+layout_mode = 0
+offset_left = 525.0
+offset_top = 42.0
+offset_right = 667.0
+offset_bottom = 305.0
+theme_override_constants/separation = 1
+
+[node name="Attack" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=469869882]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "ATK_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Attack" unique_id=414793878]
+modulate = Color(1, 0.403922, 1, 1)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gnau5")
+
+[node name="Defense" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=956691235]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "DEF_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Defense" unique_id=1420148056]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_ol4uy")
+
+[node name="Strength" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=1889545392]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "STR_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Strength" unique_id=462821166]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Constitution" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=514777362]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "CON_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Constitution" unique_id=38604645]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Intelligence" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=1364065339]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "INT_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Intelligence" unique_id=992795606]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Mind" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=2110589500]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "MND_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Mind" unique_id=609892575]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Synergy" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=490739264]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "SYN_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Synergy" unique_id=1843163187]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Luck" type="Label" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer" unique_id=357305633]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "LCK_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/SubStats/VBoxContainer/Luck" unique_id=41367798]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="SubstatsValues" type="Label" parent="MenuStateMachine/Menu/Display/SubStats" unique_id=1993852239]
+layout_mode = 0
+offset_left = 664.0
+offset_top = 43.0
+offset_right = 728.0
+offset_bottom = 298.0
+theme = SubResource("Theme_1kecq")
+theme_override_constants/line_spacing = 9
+text = "10
+2
+5
+5
+7
+5
+0
+4"
+horizontal_alignment = 2
+
+[node name="Resources" type="Control" parent="MenuStateMachine/Menu/Display" unique_id=1702272234]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 573.0
+offset_top = 459.0
+offset_right = 744.0
+offset_bottom = 459.0
+
+[node name="Next" type="Label" parent="MenuStateMachine/Menu/Display/Resources" unique_id=1997774968]
+clip_children = 1
+layout_mode = 0
+offset_left = -274.0
+offset_top = -20.0
+offset_right = -144.0
+offset_bottom = 12.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_NEXT"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Resources/Next" unique_id=1458868473]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Exp" type="Label" parent="MenuStateMachine/Menu/Display/Resources" unique_id=1058683805]
+clip_children = 1
+layout_mode = 0
+offset_left = -274.0
+offset_top = -49.0
+offset_right = -144.0
+offset_bottom = -17.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_EXP"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Resources/Exp" unique_id=2005736186]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Gold" type="Label" parent="MenuStateMachine/Menu/Display/Resources" unique_id=1146575956]
+clip_children = 1
+layout_mode = 0
+offset_left = -168.0
+offset_top = -453.0
+offset_right = -38.0
+offset_bottom = -421.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_GOLD"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Resources/Gold" unique_id=525098459]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Time" type="Label" parent="MenuStateMachine/Menu/Display/Resources" unique_id=742112733]
+clip_children = 1
+layout_mode = 0
+offset_left = 29.0
+offset_top = -453.0
+offset_right = 159.0
+offset_bottom = -421.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_TIME"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Menu/Display/Resources/Time" unique_id=1865184861]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Values" type="Label" parent="MenuStateMachine/Menu/Display/Resources" unique_id=2073509413]
+layout_mode = 0
+offset_left = -137.0
+offset_top = -49.0
+offset_right = 7.0
+offset_bottom = 41.0
+theme = SubResource("Theme_882sy")
+theme_override_constants/line_spacing = 5
+text = "0
+0"
+horizontal_alignment = 2
+
+[node name="GoldValue" type="Label" parent="MenuStateMachine/Menu/Display/Resources" unique_id=894569289]
+layout_mode = 0
+offset_left = -55.0
+offset_top = -453.0
+offset_right = 89.0
+offset_bottom = -363.0
+theme = SubResource("Theme_882sy")
+theme_override_constants/line_spacing = 5
+text = "0"
+horizontal_alignment = 2
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Menu/Display" unique_id=1455405043 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+offset_left = 630.0
+offset_top = 43.0
+offset_right = 801.0
+offset_bottom = 455.0
+focus_neighbor_top = NodePath("Skills")
+focus_neighbor_bottom = NodePath("Summons")
+theme = SubResource("Theme_e7daa")
+theme_override_constants/separation = 20
+script = ExtResource("6_du6jk")
+button_glow = SubResource("StyleBoxFlat_q5q0w")
+sound = NodePath("../../../../PolyphonicMenuAudio")
+menu = NodePath("../..")
+state_machine = NodePath("../../..")
+
+[node name="Summons" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=687719646 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Options")
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+disabled = true
+action_mode = 0
+text = "? ? ?"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Items" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=1730377501 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+action_mode = 0
+text = "ITEMS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Equip" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=371370901 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+action_mode = 0
+text = "EQUIP_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Combine" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=2034920914 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+disabled = true
+action_mode = 0
+text = "? ? ?"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Menu/Display/Menu/Combine" unique_id=1434016555]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 33.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Bestiary" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=2010261862 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+disabled = true
+action_mode = 0
+text = "? ? ?"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Hints" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=1563007786 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+action_mode = 0
+text = "HINTS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Skills" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=1269258506 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+action_mode = 0
+text = "SKILLS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Options" type="Button" parent="MenuStateMachine/Menu/Display/Menu" unique_id=1424788773 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Summons")
+theme_override_colors/font_color = Color(0.927309, 0.931044, 0.92697, 1)
+theme_override_constants/outline_size = 8
+action_mode = 0
+text = "OPTIONS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Menu" unique_id=561504688]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Devil" type="Node" parent="MenuStateMachine" unique_id=630048566 node_paths=PackedStringArray("labels", "id_name", "skill_description", "skill_list", "animation")]
+script = ExtResource("12_kdyk3")
+labels = NodePath("Display/Text")
+id_name = NodePath("Display/Text/Name")
+skill_description = NodePath("Display/Description")
+skill_list = NodePath("Display/PanelContainer/Menu")
+animation = NodePath("AnimationPlayer")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Devil" unique_id=2031747453]
+modulate = Color(0, 0, 0, 0)
+
+[node name="PanelContainer2" type="PanelContainer" parent="MenuStateMachine/Devil/Display" unique_id=636329869]
+offset_left = 342.0
+offset_top = 395.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="Description" type="Label" parent="MenuStateMachine/Devil/Display" unique_id=1709470712]
+offset_left = 357.0
+offset_top = 404.0
+offset_right = 842.0
+offset_bottom = 473.0
+theme = SubResource("Theme_ubd1q")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+text = "Heals Hector a considerate amount of HP."
+autowrap_mode = 3
+
+[node name="SubStats" type="Control" parent="MenuStateMachine/Devil/Display" unique_id=2124007800]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -239.0
+offset_top = 105.0
+offset_right = -199.0
+offset_bottom = 145.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuStateMachine/Devil/Display/SubStats" unique_id=1395056425]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 72.0
+offset_right = 400.0
+offset_bottom = 335.0
+theme_override_constants/separation = 1
+
+[node name="Level" type="Label" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer" unique_id=753474399]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "MENU_LEVEL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer/Level" unique_id=1258955204]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Hearts" type="Label" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer" unique_id=909084925]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "MENU_HEARTS"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer/Hearts" unique_id=1171385253]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Attack" type="Label" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer" unique_id=328663467]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "ATK_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer/Attack" unique_id=1025530448]
+modulate = Color(1, 0.403922, 1, 1)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gnau5")
+
+[node name="Defense" type="Label" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer" unique_id=124335396]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "DEF_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer/Defense" unique_id=1004797123]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_ol4uy")
+
+[node name="Intelligence" type="Label" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer" unique_id=1484968126]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "INT_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer/Intelligence" unique_id=271734274]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Mind" type="Label" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer" unique_id=1132117770]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "MND_STAT_FULL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/SubStats/VBoxContainer/Mind" unique_id=1885918301]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Devil/Display" unique_id=873152561]
+z_index = 1
+offset_left = 342.0
+offset_top = 38.0
+offset_right = 842.0
+offset_bottom = 106.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lxlv2")
+metadata/_edit_use_anchors_ = true
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Devil/Display/PanelContainer" unique_id=1477682678 node_paths=PackedStringArray("skill_description", "sound", "menu", "state_machine")]
+layout_mode = 2
+theme = SubResource("Theme_gcc0r")
+theme_override_constants/separation = 0
+script = ExtResource("13_6r6nx")
+skill_description = NodePath("../../Description")
+button_glow = SubResource("StyleBoxFlat_06wc2")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../..")
+state_machine = NodePath("../../../..")
+
+[node name="Text" type="Control" parent="MenuStateMachine/Devil/Display" unique_id=37455423 node_paths=PackedStringArray("StatusValue", "SubStatValues", "ExperienceValues")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 53.0
+offset_bottom = 53.0
+theme = SubResource("Theme_o5871")
+script = ExtResource("14_y3mt3")
+StatusValue = NodePath("StatValues")
+SubStatValues = NodePath("MaxHearts")
+ExperienceValues = NodePath("ResourcesValues")
+metadata/_edit_use_anchors_ = true
+
+[node name="Name" type="Label" parent="MenuStateMachine/Devil/Display/Text" unique_id=1227924280]
+clip_children = 1
+layout_mode = 0
+offset_left = 46.0
+offset_right = 240.0
+offset_bottom = 32.0
+theme = SubResource("Theme_qd4hr")
+text = "Fairy"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/Text/Name" unique_id=63182567]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_yh4jq")
+
+[node name="StatValues" type="Label" parent="MenuStateMachine/Devil/Display/Text" unique_id=1176983581]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 164.0
+offset_right = 210.0
+offset_bottom = 323.0
+theme_override_constants/line_spacing = 9
+text = "1
+50
+5
+0
+5
+5
+"
+horizontal_alignment = 2
+uppercase = true
+
+[node name="MaxHearts" type="Label" parent="MenuStateMachine/Devil/Display/Text" unique_id=1678554266]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 197.0
+offset_right = 281.0
+offset_bottom = 329.0
+text = "/ 50"
+horizontal_alignment = 2
+uppercase = true
+
+[node name="ResourcesValues" type="Label" parent="MenuStateMachine/Devil/Display/Text" unique_id=57426488]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 361.0
+offset_right = 325.0
+offset_bottom = 439.0
+theme_override_constants/line_spacing = 5
+text = "0
+57"
+horizontal_alignment = 2
+uppercase = true
+
+[node name="Hector" type="RichTextLabel" parent="MenuStateMachine/Devil/Display/Text" unique_id=1761138610]
+layout_mode = 0
+offset_left = 543.0
+offset_top = -13.0
+offset_right = 850.0
+offset_bottom = 27.0
+theme = SubResource("Theme_0pw8i")
+bbcode_enabled = true
+text = "[right][img]res://assets/sprites/HUD/Buttons/L1.png[/img] Hector[/right]"
+script = ExtResource("30_m47lu")
+new_text = "[right][[L1]] Hector[/right]"
+
+[node name="Skills" type="Label" parent="MenuStateMachine/Devil/Display/Text" unique_id=2115321726]
+clip_children = 1
+layout_mode = 0
+offset_left = 329.0
+offset_top = -7.0
+offset_right = 471.0
+offset_bottom = 25.0
+theme = SubResource("Theme_qd4hr")
+text = "SKILLS_BUTTON"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/Text/Skills" unique_id=1238963686]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="InnocentSprite" type="Sprite2D" parent="MenuStateMachine/Devil/Display" unique_id=1650431797]
+position = Vector2(154, 99)
+scale = Vector2(3, 3)
+texture = ExtResource("12_nt5t6")
+hframes = 4
+vframes = 10
+
+[node name="Wings" type="Sprite2D" parent="MenuStateMachine/Devil/Display/InnocentSprite" unique_id=349033072]
+show_behind_parent = true
+position = Vector2(-0.333356, -13)
+texture = ExtResource("13_vluw8")
+hframes = 4
+vframes = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Devil/Display/InnocentSprite" unique_id=135387699]
+libraries/ = SubResource("AnimationLibrary_himjo")
+autoplay = &"idle"
+
+[node name="Wings2" type="AnimationPlayer" parent="MenuStateMachine/Devil/Display/InnocentSprite" unique_id=1717364816]
+libraries/ = SubResource("AnimationLibrary_tp124")
+autoplay = &"idle"
+speed_scale = 1.1
+
+[node name="Resources" type="Control" parent="MenuStateMachine/Devil/Display" unique_id=708043143]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Next" type="Label" parent="MenuStateMachine/Devil/Display/Resources" unique_id=2118870070]
+clip_children = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 403.0
+offset_right = 154.0
+offset_bottom = 435.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_NEXT"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/Resources/Next" unique_id=1033874874]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Exp" type="Label" parent="MenuStateMachine/Devil/Display/Resources" unique_id=536367163]
+clip_children = 1
+layout_mode = 0
+offset_left = 12.0
+offset_top = 374.0
+offset_right = 142.0
+offset_bottom = 406.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_EXP"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Devil/Display/Resources/Exp" unique_id=1356584375]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Devil" unique_id=883169536]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Equip" type="Node" parent="MenuStateMachine" unique_id=762393775 node_paths=PackedStringArray("labels", "equip_list", "animation", "default_button")]
+script = ExtResource("10_fvj6d")
+labels = NodePath("Display/Text")
+equip_list = NodePath("Display/EquipScroll/EquipList")
+animation = NodePath("AnimationPlayer")
+default_button = NodePath("Display/PanelContainer/Menu/HBoxContainer/Weapon")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Equip" unique_id=1606712000]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Equip/Display" unique_id=451740750]
+z_index = 1
+offset_left = 187.0
+offset_top = 24.0
+offset_right = 855.0
+offset_bottom = 93.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7ea2r")
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Equip/Display/PanelContainer" unique_id=131386009 node_paths=PackedStringArray("equip_list", "description", "sound", "menu", "state_machine")]
+layout_mode = 2
+theme = SubResource("Theme_pwypc")
+theme_override_constants/separation = 0
+script = ExtResource("11_08wtv")
+equip_list = NodePath("../../EquipScroll/EquipList")
+description = NodePath("../../Description")
+button_glow = SubResource("StyleBoxFlat_h2w5a")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../..")
+state_machine = NodePath("../../../..")
+stateless = null
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu" unique_id=1296704040]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Weapon" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=1385028785 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Accessory 2")
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Weapon" unique_id=374678227]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 60.0
+offset_bottom = 50.0
+texture = ExtResource("29_wmt0a")
+
+[node name="Artifact" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=1434490436 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Artifact" unique_id=1829484377]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Relic" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=509356818 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Relic" unique_id=1908346426]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Head" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=108400079 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Head" unique_id=1330264118]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Body" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=1090006979 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Body" unique_id=1220583125]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Legs" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=1240337573 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Legs" unique_id=661662661]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Accessory 1" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=443299363 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Accessory 1" unique_id=772720905]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Accessory 2" type="Button" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer" unique_id=1173021504 node_paths=PackedStringArray("state_machine")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Weapon")
+icon = ExtResource("26_wptdd")
+flat = true
+alignment = 0
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../../..")
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/PanelContainer/Menu/HBoxContainer/Accessory 2" unique_id=934049155]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 59.0
+offset_bottom = 52.0
+texture = ExtResource("11_qotuu")
+
+[node name="Text" type="Control" parent="MenuStateMachine/Equip/Display" unique_id=1190874961 node_paths=PackedStringArray("SubStatValues", "SubArrows", "NewSubStats")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 53.0
+offset_bottom = 53.0
+theme = SubResource("Theme_4l5ar")
+script = ExtResource("14_y3mt3")
+SubStatValues = NodePath("SubstatsValues")
+SubArrows = NodePath("SubArrows")
+NewSubStats = NodePath("NewSubStats")
+
+[node name="SubArrows" type="RichTextLabel" parent="MenuStateMachine/Equip/Display/Text" unique_id=727254730]
+custom_minimum_size = Vector2(0, 254)
+layout_mode = 0
+offset_left = 108.0
+offset_top = 111.0
+offset_right = 127.0
+offset_bottom = 375.0
+theme = SubResource("Theme_pws06")
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+vertical_alignment = 3
+
+[node name="NewSubStats" type="RichTextLabel" parent="MenuStateMachine/Equip/Display/Text" unique_id=938423782]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 110.0
+offset_right = 180.0
+offset_bottom = 375.0
+theme_override_constants/line_separation = 9
+bbcode_enabled = true
+scroll_active = false
+vertical_alignment = 3
+
+[node name="SubstatsValues" type="Label" parent="MenuStateMachine/Equip/Display/Text" unique_id=1907902462]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 110.0
+offset_right = 108.0
+offset_bottom = 365.0
+theme = SubResource("Theme_1kecq")
+theme_override_constants/line_spacing = 9
+text = "10
+2
+5
+5
+7
+5
+0
+4"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuStateMachine/Equip/Display/Text" unique_id=864150099]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 110.0
+offset_right = 56.0
+offset_bottom = 373.0
+theme_override_constants/separation = 1
+
+[node name="Attack" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=1196677449]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "ATK_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Attack" unique_id=1140758360]
+modulate = Color(1, 0.403922, 1, 1)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gnau5")
+
+[node name="Defense" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=1616201362]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "DEF_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Defense" unique_id=1993093169]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_ol4uy")
+
+[node name="Strength" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=1779591861]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "STR_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Strength" unique_id=141880011]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Constitution" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=1697268423]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "CON_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Constitution" unique_id=1496817743]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Intelligence" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=539767076]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "INT_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Intelligence" unique_id=954771906]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Mind" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=986818198]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "MND_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Mind" unique_id=1564151218]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Synergy" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=2033619449]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "SYN_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Synergy" unique_id=31869712]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Luck" type="Label" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer" unique_id=1705456365]
+clip_children = 1
+layout_mode = 2
+theme = SubResource("Theme_qd4hr")
+text = "LCK_STAT"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/Text/VBoxContainer/Luck" unique_id=2018624386]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="EquipScroll" type="ScrollContainer" parent="MenuStateMachine/Equip/Display" unique_id=1833888987]
+offset_left = 195.0
+offset_top = 89.0
+offset_right = 563.0
+offset_bottom = 225.0
+scale = Vector2(2, 2)
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="EquipList" type="GridContainer" parent="MenuStateMachine/Equip/Display/EquipScroll" unique_id=2098074987 node_paths=PackedStringArray("glow_timer", "sound", "equipSlots", "state_machine", "weapon_desc", "qty_list", "labels", "quick_weapon_icons", "qty_scroll")]
+custom_minimum_size = Vector2(360, 94)
+layout_mode = 2
+theme = SubResource("Theme_j428y")
+theme_override_constants/h_separation = 5
+columns = 2
+script = ExtResource("12_7vum4")
+button_glow = SubResource("StyleBoxFlat_amko3")
+glow_timer = NodePath("GlowTimer")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+weapons = SubResource("Resource_s8k7j")
+equipSlots = NodePath("../../PanelContainer/Menu")
+state_machine = NodePath("../../../..")
+weapon_desc = NodePath("../../Description")
+qty_list = NodePath("../../QuantityScroll/QuantityList")
+labels = NodePath("../../Text")
+quick_weapon_icons = NodePath("../../QuickWeapons/QuickWeaponIcons")
+qty_scroll = NodePath("../../QuantityScroll")
+
+[node name="Unequip" type="Button" parent="MenuStateMachine/Equip/Display/EquipScroll/EquipList" unique_id=854954827]
+custom_minimum_size = Vector2(162, 0)
+layout_mode = 2
+text = "UNEQUIP_LABEL"
+icon = ExtResource("16_t72so")
+flat = true
+alignment = 0
+clip_text = true
+
+[node name="GlowTimer" type="Timer" parent="MenuStateMachine/Equip/Display/EquipScroll/EquipList" unique_id=340625716]
+wait_time = 0.1
+autostart = true
+
+[node name="QuantityScroll" type="ScrollContainer" parent="MenuStateMachine/Equip/Display" unique_id=2135279972]
+offset_left = 355.0
+offset_top = 97.0
+offset_right = 650.0
+offset_bottom = 233.0
+scale = Vector2(2, 2)
+horizontal_scroll_mode = 0
+
+[node name="QuantityList" type="GridContainer" parent="MenuStateMachine/Equip/Display/QuantityScroll" unique_id=1374871582]
+custom_minimum_size = Vector2(227, 94)
+layout_mode = 2
+theme = SubResource("Theme_hr12r")
+theme_override_constants/h_separation = 87
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="Unequip" type="Label" parent="MenuStateMachine/Equip/Display/QuantityScroll/QuantityList" unique_id=698297329]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="Description" type="Control" parent="MenuStateMachine/Equip/Display" unique_id=217345035]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Equip/Display/Description" unique_id=820609019]
+z_index = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 410.0
+offset_right = 77.0
+offset_bottom = 450.0
+expand_mode = 3
+
+[node name="Text" type="Label" parent="MenuStateMachine/Equip/Display/Description" unique_id=395344413]
+z_index = 1
+layout_mode = 0
+offset_left = 92.0
+offset_top = 403.0
+offset_right = 846.0
+offset_bottom = 470.0
+theme = SubResource("Theme_s5yqm")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+autowrap_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Equip/Display/Description" unique_id=900034506]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 395.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="EquipLabels" type="HBoxContainer" parent="MenuStateMachine/Equip/Display" unique_id=1356406849]
+offset_left = 187.0
+offset_top = -1.0
+offset_right = 836.0
+offset_bottom = 39.0
+
+[node name="Weapon" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=1365550556]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "WEAPON_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Weapon" unique_id=912999335]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Artifact" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=589952502]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "ARTIFACT_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Artifact" unique_id=200671919]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Relic" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=1576967622]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "RELIC_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Relic" unique_id=92489817]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Head" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=823698036]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "HEAD_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Head" unique_id=919469102]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Body" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=548113938]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "BODY_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Body" unique_id=1435608270]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Legs" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=163003613]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "LEGS_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Legs" unique_id=368882734]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Acc1" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=1048936836]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "ACC1_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Acc1" unique_id=174861458]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="Acc2" type="Label" parent="MenuStateMachine/Equip/Display/EquipLabels" unique_id=427333107]
+clip_children = 1
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = SubResource("Theme_ro5kl")
+text = "ACC2_EQUIP_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Equip/Display/EquipLabels/Acc2" unique_id=796921937]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_3vv3o")
+
+[node name="QuickWeapons" type="Control" parent="MenuStateMachine/Equip/Display" unique_id=1058079255]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Up" type="Sprite2D" parent="MenuStateMachine/Equip/Display/QuickWeapons" unique_id=1289286154]
+position = Vector2(92, 45)
+texture = ExtResource("44_dqurr")
+
+[node name="Right" type="Sprite2D" parent="MenuStateMachine/Equip/Display/QuickWeapons" unique_id=631920549]
+position = Vector2(113, 62)
+texture = ExtResource("40_3pvl0")
+
+[node name="Down" type="Sprite2D" parent="MenuStateMachine/Equip/Display/QuickWeapons" unique_id=424214935]
+position = Vector2(92, 79)
+texture = ExtResource("43_5ev2a")
+
+[node name="Left" type="Sprite2D" parent="MenuStateMachine/Equip/Display/QuickWeapons" unique_id=928489366]
+position = Vector2(73, 62)
+texture = ExtResource("39_lm186")
+
+[node name="RStick" type="Sprite2D" parent="MenuStateMachine/Equip/Display/QuickWeapons" unique_id=1131561600]
+position = Vector2(93, 62)
+texture = ExtResource("40_7y7h1")
+
+[node name="QuickWeaponIcons" type="Control" parent="MenuStateMachine/Equip/Display/QuickWeapons" unique_id=217752432]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Weapon1" type="TextureRect" parent="MenuStateMachine/Equip/Display/QuickWeapons/QuickWeaponIcons" unique_id=669517827]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 3.0
+offset_right = 109.0
+offset_bottom = 35.0
+
+[node name="Weapon2" type="TextureRect" parent="MenuStateMachine/Equip/Display/QuickWeapons/QuickWeaponIcons" unique_id=1184516997]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 44.0
+offset_right = 153.0
+offset_bottom = 76.0
+
+[node name="Weapon3" type="TextureRect" parent="MenuStateMachine/Equip/Display/QuickWeapons/QuickWeaponIcons" unique_id=1706197584]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 87.0
+offset_right = 109.0
+offset_bottom = 119.0
+
+[node name="Weapon4" type="TextureRect" parent="MenuStateMachine/Equip/Display/QuickWeapons/QuickWeaponIcons" unique_id=1071552841]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 45.0
+offset_right = 63.0
+offset_bottom = 77.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Equip" unique_id=272173128]
+libraries/ = SubResource("AnimationLibrary_cuwo4")
+speed_scale = 1.2
+
+[node name="Items" type="Node" parent="MenuStateMachine" unique_id=1067283479 node_paths=PackedStringArray("elements", "item_list", "MP_bar", "animation", "default_button")]
+script = ExtResource("19_l3hae")
+elements = NodePath("Display/Elements")
+item_list = NodePath("Display/ScrollContainer/Control/ItemList")
+MP_bar = NodePath("Display/Elements/MPBar")
+animation = NodePath("AnimationPlayer")
+default_button = NodePath("Display/PanelContainer/Menu/Consumables")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Items" unique_id=1504907108]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="Elements" type="Control" parent="MenuStateMachine/Items/Display" unique_id=1966910762 node_paths=PackedStringArray("MainStatsValues", "StatusValue", "SubStatValues", "health_bar", "mana_bar", "synergy_bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 53.0
+offset_bottom = 53.0
+theme = SubResource("Theme_ic6tr")
+script = ExtResource("14_y3mt3")
+MainStatsValues = NodePath("Values")
+StatusValue = NodePath("StatusValue")
+SubStatValues = NodePath("ItemProperties")
+health_bar = NodePath("HPBar")
+mana_bar = NodePath("MPBar")
+synergy_bar = NodePath("SPBar")
+
+[node name="ItemProperties" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=704008641]
+layout_mode = 0
+offset_left = 665.0
+offset_top = 4.0
+offset_right = 829.0
+offset_bottom = 82.0
+theme = SubResource("Theme_lj5n3")
+uppercase = true
+
+[node name="Status" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=1257121728]
+clip_children = 1
+layout_mode = 0
+offset_left = 482.0
+offset_top = 4.0
+offset_right = 536.0
+offset_bottom = 36.0
+theme = SubResource("Theme_qd4hr")
+text = "STATUS_LABEL"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Items/Display/Elements/Status" unique_id=2027118025]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="StatusValue" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=1051616775]
+clip_children = 1
+layout_mode = 0
+offset_left = 443.0
+offset_top = 36.0
+offset_right = 573.0
+offset_bottom = 68.0
+theme = SubResource("Theme_qd4hr")
+text = "GOOD_STATUS"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Items/Display/Elements/StatusValue" unique_id=905446408]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="HP" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=1057815163]
+clip_children = 1
+layout_mode = 0
+offset_left = 215.0
+offset_top = 4.0
+offset_right = 262.0
+offset_bottom = 36.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_HP"
+horizontal_alignment = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Items/Display/Elements/HP" unique_id=1327365661]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="MP" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=738686281]
+clip_children = 1
+layout_mode = 0
+offset_left = 220.0
+offset_top = 37.0
+offset_right = 262.0
+offset_bottom = 69.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_MP"
+horizontal_alignment = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Items/Display/Elements/MP" unique_id=1388053826]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="SP" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=989584548]
+clip_children = 1
+layout_mode = 0
+offset_left = 223.0
+offset_top = 70.0
+offset_right = 262.0
+offset_bottom = 102.0
+theme = SubResource("Theme_qd4hr")
+text = "MENU_SP"
+horizontal_alignment = 3
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Items/Display/Elements/SP" unique_id=2058700819]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_gwmgf")
+
+[node name="Values" type="Label" parent="MenuStateMachine/Items/Display/Elements" unique_id=1072836382]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 3.0
+offset_right = 443.0
+offset_bottom = 126.0
+theme = SubResource("Theme_882sy")
+theme_override_constants/line_spacing = 9
+text = " 180/ 180
+ 100/ 100
+   0/   0"
+
+[node name="HPBar" type="TextureProgressBar" parent="MenuStateMachine/Items/Display/Elements" unique_id=2139618812]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 30.0
+offset_right = 260.0
+offset_bottom = 70.0
+scale = Vector2(44, 3)
+value = 100.0
+texture_under = SubResource("GradientTexture2D_xtlt0")
+texture_progress = ExtResource("12_33jpi")
+
+[node name="MPBar" type="TextureProgressBar" parent="MenuStateMachine/Items/Display/Elements" unique_id=1498698458]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 63.0
+offset_right = 260.0
+offset_bottom = 103.0
+scale = Vector2(44, 3)
+value = 100.0
+texture_under = SubResource("GradientTexture2D_xtlt0")
+texture_progress = ExtResource("13_jjf0d")
+
+[node name="SPBar" type="TextureProgressBar" parent="MenuStateMachine/Items/Display/Elements" unique_id=317521469]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 96.0
+offset_right = 260.0
+offset_bottom = 136.0
+scale = Vector2(44, 3)
+texture_under = SubResource("GradientTexture2D_xtlt0")
+texture_progress = ExtResource("13_jjf0d")
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Items/Display" unique_id=1124597298]
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 222.0
+offset_bottom = 193.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vl8s6")
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Items/Display/PanelContainer" unique_id=84556668 node_paths=PackedStringArray("item_list", "qty_list", "description", "labels", "sound", "menu", "state_machine")]
+layout_mode = 2
+focus_neighbor_top = NodePath("Materials")
+focus_neighbor_bottom = NodePath("Consumables")
+theme = SubResource("Theme_e7daa")
+script = ExtResource("21_dn7ys")
+item_list = NodePath("../../ScrollContainer/Control/ItemList")
+qty_list = NodePath("../../ScrollContainer/Control/QuantityList")
+description = NodePath("../../Description")
+labels = NodePath("../../Elements")
+button_glow = SubResource("StyleBoxFlat_urtv8")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../..")
+state_machine = NodePath("../../../..")
+
+[node name="Consumables" type="Button" parent="MenuStateMachine/Items/Display/PanelContainer/Menu" unique_id=404665770 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Materials")
+theme_override_constants/outline_size = 8
+text = "CONSUMABLES_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Collectibles" type="Button" parent="MenuStateMachine/Items/Display/PanelContainer/Menu" unique_id=1105429881 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "COLLECTIBLES_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Rare" type="Button" parent="MenuStateMachine/Items/Display/PanelContainer/Menu" unique_id=1947851335 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "RARE_ITEMS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Materials" type="Button" parent="MenuStateMachine/Items/Display/PanelContainer/Menu" unique_id=162532137 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Consumables")
+theme_override_constants/outline_size = 8
+text = "MATERIALS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MenuStateMachine/Items/Display" unique_id=1460700290]
+custom_minimum_size = Vector2(804, 205)
+offset_left = 37.0
+offset_top = 166.0
+offset_right = 37.0
+offset_bottom = 166.0
+follow_focus = true
+
+[node name="Control" type="Control" parent="MenuStateMachine/Items/Display/ScrollContainer" unique_id=1745115017]
+layout_mode = 2
+
+[node name="ItemList" type="GridContainer" parent="MenuStateMachine/Items/Display/ScrollContainer/Control" unique_id=834022226 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+layout_mode = 0
+scale = Vector2(2, 2)
+theme = SubResource("Theme_uwbuc")
+theme_override_constants/h_separation = 10
+columns = 2
+script = ExtResource("22_4xjdf")
+button_glow = SubResource("StyleBoxFlat_4v5uf")
+sound = NodePath("../../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../../..")
+state_machine = NodePath("../../../../..")
+
+[node name="QuantityList" type="GridContainer" parent="MenuStateMachine/Items/Display/ScrollContainer/Control" unique_id=50995381]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 8.0
+offset_right = 296.0
+offset_bottom = 8.0
+theme = SubResource("Theme_t4ucm")
+theme_override_constants/h_separation = 324
+theme_override_constants/v_separation = 32
+columns = 2
+
+[node name="Description" type="Control" parent="MenuStateMachine/Items/Display" unique_id=507046513]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Items/Display/Description" unique_id=78979484]
+z_index = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 410.0
+offset_right = 77.0
+offset_bottom = 450.0
+expand_mode = 3
+
+[node name="Text" type="Label" parent="MenuStateMachine/Items/Display/Description" unique_id=1259828196]
+z_index = 1
+layout_mode = 0
+offset_left = 92.0
+offset_top = 403.0
+offset_right = 846.0
+offset_bottom = 470.0
+theme = SubResource("Theme_vyuey")
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 8
+autowrap_mode = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Items/Display/Description" unique_id=1168497620]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 395.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Items" unique_id=1472868627]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Skills" type="Node" parent="MenuStateMachine" unique_id=1506793619 node_paths=PackedStringArray("skill_list", "skill_proficiency", "animation", "default_button")]
+script = ExtResource("23_xewwx")
+skill_list = NodePath("Display/ScrollContainer/Control/SkillList")
+skill_proficiency = NodePath("Display/Text/Affinity/Levels")
+animation = NodePath("AnimationPlayer")
+default_button = NodePath("Display/PanelContainer/Menu/KeyItems")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Skills" unique_id=1434985664]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="Description" type="Control" parent="MenuStateMachine/Skills/Display" unique_id=1237148572]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Skills/Display/Description" unique_id=1682282310]
+z_index = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 410.0
+offset_right = 77.0
+offset_bottom = 450.0
+expand_mode = 3
+
+[node name="RichTextLabelWithButtons" type="RichTextLabel" parent="MenuStateMachine/Skills/Display/Description" unique_id=1930343788]
+z_index = 1
+layout_mode = 0
+offset_left = 92.0
+offset_top = 403.0
+offset_right = 846.0
+offset_bottom = 470.0
+theme = SubResource("Theme_vyuey")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+scroll_following = true
+custom_effects = [SubResource("RichTextEffect_37m4q")]
+script = ExtResource("30_m47lu")
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Skills/Display/Description" unique_id=1719839312]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 395.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="CommandPanel" type="PanelContainer" parent="MenuStateMachine/Skills/Display/Description" unique_id=1083444021]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 373.0
+offset_right = 59.0
+offset_bottom = 392.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_1qicg")
+
+[node name="CommandInput" type="RichTextLabel" parent="MenuStateMachine/Skills/Display/Description/CommandPanel" unique_id=609447851]
+layout_mode = 2
+theme = SubResource("Theme_w0cua")
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+script = ExtResource("30_m47lu")
+
+[node name="Text" type="Control" parent="MenuStateMachine/Skills/Display" unique_id=737423871]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 53.0
+offset_bottom = 53.0
+theme = SubResource("Theme_ic6tr")
+script = ExtResource("14_y3mt3")
+
+[node name="Affinity" type="Label" parent="MenuStateMachine/Skills/Display/Text" unique_id=1845955636]
+clip_children = 1
+layout_mode = 0
+offset_left = 215.0
+offset_right = 345.0
+offset_bottom = 32.0
+theme = SubResource("Theme_qd4hr")
+text = "WEAPON_AFFINITY_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity" unique_id=1239524894]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Levels" type="HBoxContainer" parent="MenuStateMachine/Skills/Display/Text/Affinity" unique_id=1641806690]
+custom_minimum_size = Vector2(900, 100)
+layout_mode = 0
+offset_top = 31.0
+offset_right = 605.0
+offset_bottom = 110.0
+scale = Vector2(0.67, 0.67)
+theme_override_constants/separation = 170
+
+[node name="Swords" type="Control" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels" unique_id=1482330239]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Swords" unique_id=679572729]
+z_index = 1
+layout_mode = 0
+offset_left = 3.05176e-05
+offset_right = 76.0
+offset_bottom = 91.0
+texture = ExtResource("41_iem5b")
+
+[node name="Experience" type="TextureProgressBar" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Swords/Icon" unique_id=437447687]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 8.95514
+offset_top = 8.95522
+offset_right = 84.9551
+offset_bottom = 98.9552
+value = 54.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_qdvbm")
+texture_progress = SubResource("GradientTexture2D_1au88")
+
+[node name="Level" type="Label" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Swords" unique_id=1301824862]
+clip_children = 1
+z_index = 1
+custom_minimum_size = Vector2(19, 32)
+layout_mode = 0
+offset_left = 79.5373
+offset_top = -8.50746
+offset_right = 98.5373
+offset_bottom = 23.4925
+scale = Vector2(4, 4)
+theme = SubResource("Theme_ontfa")
+text = "E"
+horizontal_alignment = 1
+
+[node name="Color" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Swords/Level" unique_id=1817880506]
+layout_mode = 0
+offset_top = -0.373135
+offset_right = 200.0
+offset_bottom = 31.6269
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Greatswords" type="Control" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels" unique_id=439322149]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Greatswords" unique_id=1908164783]
+z_index = 1
+layout_mode = 0
+offset_left = 3.05176e-05
+offset_right = 76.0
+offset_bottom = 91.0
+texture = ExtResource("42_dvgxg")
+
+[node name="Experience" type="TextureProgressBar" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Greatswords/Icon" unique_id=1494609063]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 8.95514
+offset_top = 8.95522
+offset_right = 84.9551
+offset_bottom = 98.9552
+value = 54.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_qdvbm")
+texture_progress = SubResource("GradientTexture2D_sj8yc")
+
+[node name="Level" type="Label" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Greatswords" unique_id=805879254]
+clip_children = 1
+z_index = 1
+custom_minimum_size = Vector2(19, 32)
+layout_mode = 0
+offset_left = 79.5373
+offset_top = -8.50746
+offset_right = 98.5373
+offset_bottom = 23.4925
+scale = Vector2(4, 4)
+theme = SubResource("Theme_ontfa")
+text = "E"
+horizontal_alignment = 1
+
+[node name="Color" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Greatswords/Level" unique_id=370863059]
+layout_mode = 0
+offset_top = -0.373135
+offset_right = 200.0
+offset_bottom = 31.6269
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Axes" type="Control" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels" unique_id=1902655092]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Axes" unique_id=742035802]
+z_index = 1
+layout_mode = 0
+offset_left = 3.05176e-05
+offset_right = 76.0
+offset_bottom = 91.0
+texture = ExtResource("43_rrve7")
+
+[node name="Experience" type="TextureProgressBar" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Axes/Icon" unique_id=350607025]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 8.95514
+offset_top = 8.95522
+offset_right = 84.9551
+offset_bottom = 98.9552
+value = 54.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_qdvbm")
+texture_progress = SubResource("GradientTexture2D_tacj3")
+
+[node name="Level" type="Label" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Axes" unique_id=2106282962]
+clip_children = 1
+z_index = 1
+custom_minimum_size = Vector2(19, 32)
+layout_mode = 0
+offset_left = 79.5373
+offset_top = -8.50746
+offset_right = 98.5373
+offset_bottom = 23.4925
+scale = Vector2(4, 4)
+theme = SubResource("Theme_ontfa")
+text = "E"
+horizontal_alignment = 1
+
+[node name="Color" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Axes/Level" unique_id=692045111]
+layout_mode = 0
+offset_top = -0.373135
+offset_right = 200.0
+offset_bottom = 31.6269
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Spears" type="Control" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels" unique_id=860785992]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Spears" unique_id=59691363]
+z_index = 1
+layout_mode = 0
+offset_left = 3.05176e-05
+offset_right = 76.0
+offset_bottom = 91.0
+texture = ExtResource("44_of820")
+
+[node name="Experience" type="TextureProgressBar" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Spears/Icon" unique_id=129237796]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 8.95514
+offset_top = 8.95522
+offset_right = 84.9551
+offset_bottom = 98.9552
+value = 54.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_qdvbm")
+texture_progress = SubResource("GradientTexture2D_np72q")
+
+[node name="Level" type="Label" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Spears" unique_id=585414824]
+clip_children = 1
+z_index = 1
+custom_minimum_size = Vector2(19, 32)
+layout_mode = 0
+offset_left = 79.5373
+offset_top = -8.50746
+offset_right = 98.5373
+offset_bottom = 23.4925
+scale = Vector2(4, 4)
+theme = SubResource("Theme_ontfa")
+text = "E"
+horizontal_alignment = 1
+
+[node name="Color" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Spears/Level" unique_id=289337180]
+layout_mode = 0
+offset_top = -0.373135
+offset_right = 200.0
+offset_bottom = 31.6269
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="Knuckles" type="Control" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels" unique_id=838627233]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Knuckles" unique_id=167175567]
+z_index = 1
+layout_mode = 0
+offset_left = 3.05176e-05
+offset_right = 76.0
+offset_bottom = 91.0
+texture = ExtResource("45_3b32h")
+
+[node name="Experience" type="TextureProgressBar" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Knuckles/Icon" unique_id=2128861390]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 8.95514
+offset_top = 8.95522
+offset_right = 84.9551
+offset_bottom = 98.9552
+value = 54.0
+fill_mode = 3
+texture_under = SubResource("GradientTexture2D_qdvbm")
+texture_progress = SubResource("GradientTexture2D_5u56e")
+
+[node name="Level" type="Label" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Knuckles" unique_id=767872487]
+clip_children = 1
+z_index = 1
+custom_minimum_size = Vector2(19, 32)
+layout_mode = 0
+offset_left = 79.5373
+offset_top = -8.50746
+offset_right = 98.5373
+offset_bottom = 23.4925
+scale = Vector2(4, 4)
+theme = SubResource("Theme_ontfa")
+text = "E"
+horizontal_alignment = 1
+
+[node name="Color" type="TextureRect" parent="MenuStateMachine/Skills/Display/Text/Affinity/Levels/Knuckles/Level" unique_id=86319115]
+layout_mode = 0
+offset_top = -0.373135
+offset_right = 200.0
+offset_bottom = 31.6269
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Skills/Display" unique_id=246478836]
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 222.0
+offset_bottom = 135.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vl8s6")
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Skills/Display/PanelContainer" unique_id=190482712 node_paths=PackedStringArray("skill_list", "cost_list", "description", "labels", "command_label", "sound", "menu", "state_machine")]
+layout_mode = 2
+theme = SubResource("Theme_dvff1")
+script = ExtResource("24_txscp")
+skill_list = NodePath("../../ScrollContainer/Control/SkillList")
+cost_list = NodePath("../../ScrollContainer/Control/CostList")
+description = NodePath("../../Description")
+labels = NodePath("../../Text")
+command_label = NodePath("../../Description/CommandPanel/CommandInput")
+button_glow = SubResource("StyleBoxFlat_urtv8")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../..")
+state_machine = NodePath("../../../..")
+
+[node name="KeyItems" type="Button" parent="MenuStateMachine/Skills/Display/PanelContainer/Menu" unique_id=20568920 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Other")
+theme_override_constants/outline_size = 8
+text = "KEY_ITEMS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Orbs" type="Button" parent="MenuStateMachine/Skills/Display/PanelContainer/Menu" unique_id=69778636 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "ORBS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="WeaponSkills" type="Button" parent="MenuStateMachine/Skills/Display/PanelContainer/Menu" unique_id=1288573782 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "TECHNIQUES_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Other" type="Button" parent="MenuStateMachine/Skills/Display/PanelContainer/Menu" unique_id=1486836012 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../KeyItems")
+theme_override_constants/outline_size = 8
+text = "OTHER_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MenuStateMachine/Skills/Display" unique_id=96295959]
+custom_minimum_size = Vector2(804, 205)
+offset_left = 37.0
+offset_top = 166.0
+offset_right = 37.0
+offset_bottom = 166.0
+follow_focus = true
+
+[node name="Control" type="Control" parent="MenuStateMachine/Skills/Display/ScrollContainer" unique_id=301621301]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="SkillList" type="GridContainer" parent="MenuStateMachine/Skills/Display/ScrollContainer/Control" unique_id=457052940 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+layout_mode = 0
+scale = Vector2(2, 2)
+theme = SubResource("Theme_uwbuc")
+theme_override_constants/h_separation = 10
+columns = 2
+script = ExtResource("22_4xjdf")
+button_glow = SubResource("StyleBoxFlat_4v5uf")
+sound = NodePath("../../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../../..")
+state_machine = NodePath("../../../../..")
+
+[node name="CostList" type="GridContainer" parent="MenuStateMachine/Skills/Display/ScrollContainer/Control" unique_id=405103477]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 9.0
+offset_right = 290.0
+offset_bottom = 9.0
+theme = SubResource("Theme_t4ucm")
+theme_override_constants/h_separation = 313
+theme_override_constants/v_separation = 32
+columns = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Skills" unique_id=1334740293]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Combine" type="Node" parent="MenuStateMachine" unique_id=169432579 node_paths=PackedStringArray("item_list", "animation", "default_button")]
+script = ExtResource("47_2nqhj")
+item_list = NodePath("Display/PanelContainer/Menu")
+animation = NodePath("AnimationPlayer")
+default_button = NodePath("Display/PanelContainer/Menu/Swords")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Combine" unique_id=1483310186]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="Recipe" type="Control" parent="MenuStateMachine/Combine/Display" unique_id=1689428686]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 53.0
+offset_bottom = 53.0
+theme = SubResource("Theme_ic6tr")
+script = ExtResource("14_y3mt3")
+
+[node name="Window" type="PanelContainer" parent="MenuStateMachine/Combine/Display/Recipe" unique_id=1593398165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 492.0
+offset_top = -7.0
+offset_right = 802.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_nw0lr")
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="Materials" type="VBoxContainer" parent="MenuStateMachine/Combine/Display/Recipe/Window" unique_id=1810050398]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="MaterialEntry" type="HBoxContainer" parent="MenuStateMachine/Combine/Display/Recipe/Window/Materials" unique_id=2011323733]
+layout_mode = 2
+
+[node name="Required" type="Label" parent="MenuStateMachine/Combine/Display" unique_id=1200191290]
+clip_children = 1
+offset_left = 525.0
+offset_top = 23.0
+offset_right = 835.0
+offset_bottom = 55.0
+theme = SubResource("Theme_qd4hr")
+text = "REQUIRED_MATERIALS_LABEL"
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Combine/Display/Required" unique_id=831124076]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_85ajc")
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Combine/Display" unique_id=424114003]
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 222.0
+offset_bottom = 135.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vl8s6")
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Combine/Display/PanelContainer" unique_id=528048671 node_paths=PackedStringArray("item_list", "material_list", "confirm_animation", "confirm_panel_label", "confirm_panel_button", "craft_icon", "craft_text", "sound", "menu", "state_machine")]
+layout_mode = 2
+theme = SubResource("Theme_dvff1")
+script = ExtResource("48_etb2t")
+item_list = NodePath("../../ScrollContainer/Menu")
+material_list = NodePath("../../Recipe/Window/Materials")
+confirm_animation = NodePath("../../ConfirmPanel/AnimationPlayer")
+confirm_panel_label = NodePath("../../ConfirmPanel/LabelAndButtons/Label")
+confirm_panel_button = NodePath("../../ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/Yes")
+craft_icon = NodePath("../../CraftPanel/CraftElements/CraftIcon")
+craft_text = NodePath("../../CraftPanel/CraftElements/CraftText")
+button_glow = SubResource("StyleBoxFlat_4r7e6")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../..")
+state_machine = NodePath("../../../..")
+
+[node name="Swords" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=1432947275 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Legs")
+theme_override_constants/outline_size = 8
+text = "SWORDS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Swords" unique_id=1648446892]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Greatswords" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=1821109615 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "GREATSWORDS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Greatswords" unique_id=995172299]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Axes" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=1530180360 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "AXES_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Axes" unique_id=374016151]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Spears" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=154159114 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "SPEARS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Spears" unique_id=1682420583]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Knuckles" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=1336502253 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "KNUCKLES_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Knuckles" unique_id=1802195723]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Special" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=1719070711 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "SPECIAL_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Special" unique_id=973401266]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Head" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=58583506 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "HEADGEAR_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Head" unique_id=19066209]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Armor" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=1249420728 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "BODY_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Armor" unique_id=1790696841]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="Legs" type="Button" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu" unique_id=159567776 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Swords")
+theme_override_constants/outline_size = 8
+text = "LEGS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="New" type="TextureRect" parent="MenuStateMachine/Combine/Display/PanelContainer/Menu/Legs" unique_id=519888812]
+visible = false
+layout_mode = 0
+offset_left = 15.0
+offset_top = -2.0
+offset_right = 47.0
+offset_bottom = 14.0
+texture = ExtResource("53_alrji")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MenuStateMachine/Combine/Display" unique_id=1305385868]
+custom_minimum_size = Vector2(300, 448)
+offset_left = 222.0
+offset_top = 11.0
+offset_right = 522.0
+offset_bottom = 459.0
+
+[node name="Menu" type="VBoxContainer" parent="MenuStateMachine/Combine/Display/ScrollContainer" unique_id=1377752305 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+layout_mode = 2
+theme = SubResource("Theme_acxt3")
+script = ExtResource("48_sp8v3")
+button_glow = SubResource("StyleBoxFlat_dss61")
+sound = NodePath("../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../..")
+state_machine = NodePath("../../../..")
+
+[node name="ConfirmPanel" type="PanelContainer" parent="MenuStateMachine/Combine/Display" unique_id=737681915]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 299.0
+offset_top = 127.0
+offset_right = 571.0
+offset_bottom = 293.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1e-05)
+theme = SubResource("Theme_i1ekd")
+theme_override_styles/panel = SubResource("StyleBoxTexture_l5xej")
+
+[node name="LabelAndButtons" type="VBoxContainer" parent="MenuStateMachine/Combine/Display/ConfirmPanel" unique_id=131902296]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons" unique_id=242382859]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "CONFIRM_CRAFT_BUTTON"
+horizontal_alignment = 1
+
+[node name="ConfirmOptions" type="PanelContainer" parent="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons" unique_id=2101074700]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_baad0")
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons/ConfirmOptions" unique_id=554494995]
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options" unique_id=141328356]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.733333, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_rkhbn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_122ij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3vi7n")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qrma6")
+action_mode = 0
+text = "YES_BUTTON"
+flat = true
+
+[node name="No" type="Button" parent="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options" unique_id=1773326914]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(1, 0.733333, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_122ij")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_122ij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_122ij")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d3qgg")
+action_mode = 0
+text = "NO_BUTTON"
+flat = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Combine/Display/ConfirmPanel" unique_id=213491697]
+libraries/ = SubResource("AnimationLibrary_5qv8n")
+
+[node name="CraftPanel" type="PanelContainer" parent="MenuStateMachine/Combine/Display" unique_id=141554659]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 315.0
+offset_top = 127.0
+offset_right = 529.0
+offset_bottom = 309.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1e-05)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_i1ekd")
+theme_override_styles/panel = SubResource("StyleBoxTexture_l5xej")
+
+[node name="CraftElements" type="VBoxContainer" parent="MenuStateMachine/Combine/Display/CraftPanel" unique_id=1236903168]
+layout_mode = 2
+alignment = 1
+
+[node name="CraftIcon" type="TextureRect" parent="MenuStateMachine/Combine/Display/CraftPanel/CraftElements" unique_id=1500478908]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("50_yhbm7")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="CraftText" type="RichTextLabel" parent="MenuStateMachine/Combine/Display/CraftPanel/CraftElements" unique_id=1441716216]
+clip_contents = false
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+bbcode_enabled = true
+text = "Produced a Fork."
+fit_content = true
+autowrap_mode = 0
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="CraftLight" type="PointLight2D" parent="MenuStateMachine/Combine" unique_id=1947246399]
+visible = false
+position = Vector2(424, 197)
+energy = 0.0
+blend_mode = 2
+texture = SubResource("GradientTexture2D_7vj6e")
+
+[node name="CraftParticles" type="CPUParticles2D" parent="MenuStateMachine/Combine" unique_id=1371196613]
+self_modulate = Color(1.7, 1.5, 0.7, 1)
+z_index = 1
+position = Vector2(421, 205)
+emitting = false
+amount = 180
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+scale_amount_curve = SubResource("Curve_e50mf")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Combine" unique_id=639345749]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Summons" type="Node" parent="MenuStateMachine" unique_id=1950013848 node_paths=PackedStringArray("id_panel", "buttons", "animation")]
+script = ExtResource("33_8wvtw")
+empty_ID_bar = SubResource("GradientTexture2D_q1aj5")
+fill_ID_bar = SubResource("GradientTexture2D_4qo27")
+id_panel = NodePath("Display/IDPanels")
+buttons = NodePath("Display/Summons")
+animation = NodePath("AnimationPlayer")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Summons" unique_id=1949357809]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="Margin" type="TextureRect" parent="MenuStateMachine/Summons/Display" unique_id=991254222]
+show_behind_parent = true
+offset_left = 11.0
+offset_top = 11.0
+offset_right = 852.0
+offset_bottom = 471.0
+texture = SubResource("GradientTexture1D_r37ge")
+
+[node name="ListBackground" type="TextureRect" parent="MenuStateMachine/Summons/Display" unique_id=1223095824]
+show_behind_parent = true
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 850.0
+offset_bottom = 469.0
+texture = SubResource("GradientTexture2D_1o7wn")
+
+[node name="IDPanels" type="VBoxContainer" parent="MenuStateMachine/Summons/Display" unique_id=1907557813]
+z_index = 1
+offset_left = 21.0
+offset_top = 23.0
+offset_right = 833.0
+offset_bottom = 83.0
+theme = SubResource("Theme_0h0bh")
+
+[node name="Summons" type="VBoxContainer" parent="MenuStateMachine/Summons/Display" unique_id=207618147 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+custom_minimum_size = Vector2(820, 0)
+offset_left = 21.0
+offset_top = 25.0
+offset_right = 61.0
+offset_bottom = 91.0
+theme = SubResource("Theme_1ycwe")
+script = ExtResource("33_qfkoi")
+button_glow = SubResource("StyleBoxFlat_06wc2")
+sound = NodePath("../../../../PolyphonicMenuAudio")
+menu = NodePath("../..")
+state_machine = NodePath("../../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Summons" unique_id=382178099]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Options" type="Node" parent="MenuStateMachine" unique_id=676869685 node_paths=PackedStringArray("buttons", "graphics_menu", "audio_menu", "controller_menu", "game_menu", "binding_buttons", "description", "animation", "default_button")]
+script = ExtResource("39_fbvxh")
+buttons = NodePath("Display/OptionList")
+graphics_menu = NodePath("Graphics/Options")
+audio_menu = NodePath("Audio/Options")
+controller_menu = NodePath("Controls/Options")
+game_menu = NodePath("Game/Options")
+button_glow = SubResource("StyleBoxFlat_06wc2")
+settings = {
+"buffer": 20,
+"device": 0,
+"frames": 0,
+"layout": 0,
+"light": 0,
+"master_volume": 100,
+"music_volume": 100,
+"resolution": 1,
+"scaling": 0,
+"sfx_volume": 100,
+"voice_volume": 100,
+"vsync": 0,
+"window_mode": 2
+}
+binding_buttons = NodePath("Controls/Options/Bindings")
+description = NodePath("Display/Description")
+animation = NodePath("AnimationPlayer")
+default_button = NodePath("Display/OptionList/Window")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Options" unique_id=926537236]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="Description" type="RichTextLabel" parent="MenuStateMachine/Options/Display" unique_id=1953752008]
+z_index = 1
+offset_left = 37.0
+offset_top = 401.0
+offset_right = 842.0
+offset_bottom = 468.0
+theme = SubResource("Theme_vyuey")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+scroll_following = true
+custom_effects = [SubResource("RichTextEffect_37m4q")]
+script = ExtResource("30_m47lu")
+
+[node name="OptionsCrop" type="PanelContainer" parent="MenuStateMachine/Options/Display" unique_id=1119893952]
+offset_left = 195.0
+offset_top = 6.0
+offset_right = 852.0
+offset_bottom = 385.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="DescriptionCrop" type="PanelContainer" parent="MenuStateMachine/Options/Display" unique_id=5364882]
+offset_left = 16.0
+offset_top = 395.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="OptionList" type="VBoxContainer" parent="MenuStateMachine/Options/Display" unique_id=1607702542 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+z_index = 1
+offset_left = 21.0
+offset_top = 6.0
+offset_right = 187.0
+offset_bottom = 165.0
+focus_neighbor_top = NodePath("Controls")
+focus_neighbor_bottom = NodePath("Window")
+theme = SubResource("Theme_0h0bh")
+script = ExtResource("40_tk7lc")
+button_glow = SubResource("StyleBoxFlat_urtv8")
+sound = NodePath("../../../../PolyphonicMenuAudio")
+menu = NodePath("../..")
+state_machine = NodePath("../../..")
+
+[node name="Window" type="Button" parent="MenuStateMachine/Options/Display/OptionList" unique_id=115375093 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Game")
+theme_override_constants/outline_size = 8
+text = "GRAPHICS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Audio" type="Button" parent="MenuStateMachine/Options/Display/OptionList" unique_id=886496386 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "AUDIO_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Controls" type="Button" parent="MenuStateMachine/Options/Display/OptionList" unique_id=1431688961 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "CONTROLS_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Game" type="Button" parent="MenuStateMachine/Options/Display/OptionList" unique_id=1484904281 node_paths=PackedStringArray("state_machine")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Window")
+theme_override_constants/outline_size = 8
+text = "GAME_BUTTON"
+icon = ExtResource("16_5uytn")
+flat = true
+icon_alignment = 1
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../..")
+
+[node name="Audio" type="Node" parent="MenuStateMachine/Options/Display" unique_id=2035521327]
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Options/Display/Audio" unique_id=85198230]
+offset_left = 204.0
+offset_top = 49.0
+offset_right = 841.0
+offset_bottom = 416.0
+
+[node name="Controls" type="Node" parent="MenuStateMachine/Options/Display" unique_id=1316990639]
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Options/Display/Controls" unique_id=776506591]
+offset_left = 204.0
+offset_top = 49.0
+offset_right = 841.0
+offset_bottom = 416.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Options" unique_id=2090307717]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Graphics" type="Node2D" parent="MenuStateMachine/Options" unique_id=712836353]
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Options/Graphics" unique_id=383287179]
+visible = false
+offset_left = 204.0
+offset_top = 18.0
+offset_right = 846.0
+offset_bottom = 385.0
+
+[node name="Mode" type="HBoxContainer" parent="MenuStateMachine/Options/Graphics/Options" unique_id=1130418883]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Graphics/Options/Mode" unique_id=1990120885 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "WINDOW_MODE_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Mode" unique_id=1011216027]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Graphics/Options/Mode" unique_id=648253487]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "Windowed"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Mode" unique_id=2132425507]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Resolution" type="HBoxContainer" parent="MenuStateMachine/Options/Graphics/Options" unique_id=220907954]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Graphics/Options/Resolution" unique_id=272475583 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "WINDOW_RESOLUTION_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Resolution" unique_id=1159527488]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Graphics/Options/Resolution" unique_id=978340821]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "864x480"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Resolution" unique_id=790780575]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Scaling" type="HBoxContainer" parent="MenuStateMachine/Options/Graphics/Options" unique_id=1855390595]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Graphics/Options/Scaling" unique_id=1669215445 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "SPRITE_SCALING_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Scaling" unique_id=1113373440]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Graphics/Options/Scaling" unique_id=50622003]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "Canvas"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Scaling" unique_id=1851835539]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Vsync" type="HBoxContainer" parent="MenuStateMachine/Options/Graphics/Options" unique_id=806391642]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Graphics/Options/Vsync" unique_id=370819339 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "VERTICAL_SYNC_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Vsync" unique_id=365825794]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Graphics/Options/Vsync" unique_id=1489890991]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "Enabled"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Vsync" unique_id=1162900247]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Framerate" type="HBoxContainer" parent="MenuStateMachine/Options/Graphics/Options" unique_id=99015428]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Graphics/Options/Framerate" unique_id=2048365736 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "SHOW_FRAMERATE_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Framerate" unique_id=66365793]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Graphics/Options/Framerate" unique_id=2093913471]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "No"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Graphics/Options/Framerate" unique_id=439339454]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Audio" type="Node2D" parent="MenuStateMachine/Options" unique_id=930683902]
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Options/Audio" unique_id=2131909232]
+visible = false
+offset_left = 204.0
+offset_top = 18.0
+offset_right = 846.0
+offset_bottom = 385.0
+
+[node name="Master" type="HBoxContainer" parent="MenuStateMachine/Options/Audio/Options" unique_id=1573970544]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Audio/Options/Master" unique_id=1998992481 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "MASTER_VOLUME_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/Master" unique_id=879272065]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Audio/Options/Master" unique_id=1797146043]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/Master" unique_id=1538457970]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="SFX" type="HBoxContainer" parent="MenuStateMachine/Options/Audio/Options" unique_id=1994184256]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Audio/Options/SFX" unique_id=739235311 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "SFX_VOLUME_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/SFX" unique_id=495202509]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Audio/Options/SFX" unique_id=855515288]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/SFX" unique_id=930609805]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Music" type="HBoxContainer" parent="MenuStateMachine/Options/Audio/Options" unique_id=75027324]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Audio/Options/Music" unique_id=1518064761 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "MUSIC_VOLUME_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/Music" unique_id=1403644715]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Audio/Options/Music" unique_id=2086822523]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/Music" unique_id=56107618]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Voice" type="HBoxContainer" parent="MenuStateMachine/Options/Audio/Options" unique_id=910925419]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Audio/Options/Voice" unique_id=1248459550 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "VOICE_VOLUME_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/Voice" unique_id=1953930993]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Audio/Options/Voice" unique_id=170629345]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Audio/Options/Voice" unique_id=758349887]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Controls" type="Node2D" parent="MenuStateMachine/Options" unique_id=398274766]
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Options/Controls" unique_id=80392286]
+visible = false
+offset_left = 204.0
+offset_top = 18.0
+offset_right = 846.0
+offset_bottom = 385.0
+
+[node name="Layout" type="HBoxContainer" parent="MenuStateMachine/Options/Controls/Options" unique_id=1459815502]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Controls/Options/Layout" unique_id=948017739 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "CONTROLLER_LAYOUT_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Controls/Options/Layout" unique_id=842399548]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Controls/Options/Layout" unique_id=2146533676]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "Playstation"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Controls/Options/Layout" unique_id=1273426724]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Buffering" type="HBoxContainer" parent="MenuStateMachine/Options/Controls/Options" unique_id=688254375]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Controls/Options/Buffering" unique_id=1332810338 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "INPUT_BUFFERING_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Controls/Options/Buffering" unique_id=534553090]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Controls/Options/Buffering" unique_id=789348934]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "9 frames"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Controls/Options/Buffering" unique_id=1590451425]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Device" type="HBoxContainer" parent="MenuStateMachine/Options/Controls/Options" unique_id=480343763]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MenuStateMachine/Options/Controls/Options/Device" unique_id=1346016110 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "INPUT_DEVICE_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Back" type="TextureRect" parent="MenuStateMachine/Options/Controls/Options/Device" unique_id=1980446725]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("39_lm186")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MenuStateMachine/Options/Controls/Options/Device" unique_id=2142624593]
+z_index = 1
+custom_minimum_size = Vector2(198, 0)
+layout_mode = 2
+theme = SubResource("Theme_idane")
+text = "Controller"
+horizontal_alignment = 1
+
+[node name="Forward" type="TextureRect" parent="MenuStateMachine/Options/Controls/Options/Device" unique_id=1974992638]
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
+layout_direction = 3
+layout_mode = 2
+texture = ExtResource("40_3pvl0")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Bindings" type="GridContainer" parent="MenuStateMachine/Options/Controls/Options" unique_id=2098465024]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = SubResource("Theme_4f1bd")
+theme_override_constants/h_separation = 32
+columns = 3
+
+[node name="LEFT_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=1122061117 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "LEFT_KEY"
+icon = ExtResource("39_lm186")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="RIGHT_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=616288078 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "RIGHT_KEY"
+icon = ExtResource("40_3pvl0")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="DOWN_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=373820933 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "DOWN_KEY"
+icon = ExtResource("43_5ev2a")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="UP_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=960880763 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "UP_KEY"
+icon = ExtResource("44_dqurr")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="ATTACK_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=2103155158 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "ATTACK_KEY"
+icon = ExtResource("45_f1q7q")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="JUMP_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=371314379 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "JUMP_KEY"
+icon = ExtResource("46_apl21")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="SKILL_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=1517124304 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "SKILL_KEY"
+icon = ExtResource("47_5tm2s")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="ID_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=267203167 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "ID_KEY"
+icon = ExtResource("48_nxlbw")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="BACKDASH_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=32898795 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "BACKDASH_KEY"
+icon = ExtResource("49_px0ct")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="GUARD_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=1027383729 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "GUARD_KEY"
+icon = ExtResource("50_ah0io")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="INVENTORY_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=1664873119 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "INVENTORY_KEY"
+icon = ExtResource("51_voiot")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="MAP_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=450336265 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "MAP_KEY"
+icon = ExtResource("52_nmcq0")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="SWITCH_KEY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=1800355958 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "SWITCH_KEY"
+icon = ExtResource("53_ij3vk")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="SYNERGY" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=806639616 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "SYNERGY_KEY"
+icon = ExtResource("68_pjwjw")
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="RESET_KEYS_BUTTON" type="Button" parent="MenuStateMachine/Options/Controls/Options/Bindings" unique_id=1807471898 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+text = "RESET_KEYS_BUTTON"
+flat = true
+alignment = 0
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Game" type="Node2D" parent="MenuStateMachine/Options" unique_id=1754635096]
+
+[node name="Options" type="VBoxContainer" parent="MenuStateMachine/Options/Game" unique_id=1693970234]
+visible = false
+offset_left = 204.0
+offset_top = 18.0
+offset_right = 841.0
+offset_bottom = 385.0
+
+[node name="Title" type="HBoxContainer" parent="MenuStateMachine/Options/Game/Options" unique_id=47684547]
+layout_mode = 2
+
+[node name="Title screen" type="Button" parent="MenuStateMachine/Options/Game/Options/Title" unique_id=957548059 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "TITLE_SCREEN_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Quit" type="HBoxContainer" parent="MenuStateMachine/Options/Game/Options" unique_id=1639398077]
+layout_mode = 2
+
+[node name="Quit game" type="Button" parent="MenuStateMachine/Options/Game/Options/Quit" unique_id=145723430 node_paths=PackedStringArray("state_machine")]
+z_index = 1
+layout_mode = 2
+theme = SubResource("Theme_pvykr")
+text = "QUIT_GAME_OPTION"
+flat = true
+alignment = 0
+script = ExtResource("6_r83iq")
+state_machine = NodePath("../../../../..")
+
+[node name="Hints" type="Node" parent="MenuStateMachine" unique_id=966418296 node_paths=PackedStringArray("buttons", "tutorial_box", "animation")]
+script = ExtResource("54_nkih0")
+button_glow = SubResource("StyleBoxFlat_06wc2")
+buttons = NodePath("Display/PanelContainer/ScrollContainer/HintButtons")
+tutorial_box = NodePath("Display/TutorialBox")
+animation = NodePath("AnimationPlayer")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Hints" unique_id=1935543583]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+
+[node name="OptionsCrop" type="PanelContainer" parent="MenuStateMachine/Hints/Display" unique_id=1035645621]
+offset_left = 277.0
+offset_top = 6.0
+offset_right = 848.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Hints/Display" unique_id=1129286799]
+custom_minimum_size = Vector2(250, 0)
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 266.0
+offset_bottom = 462.0
+theme = SubResource("Theme_n6p2h")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_673n5")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MenuStateMachine/Hints/Display/PanelContainer" unique_id=222308541]
+layout_mode = 2
+follow_focus = true
+
+[node name="HintButtons" type="VBoxContainer" parent="MenuStateMachine/Hints/Display/PanelContainer/ScrollContainer" unique_id=638903556 node_paths=PackedStringArray("sound", "menu", "state_machine")]
+layout_mode = 2
+script = ExtResource("55_v1gb1")
+button_glow = SubResource("StyleBoxFlat_06wc2")
+sound = NodePath("../../../../../../PolyphonicMenuAudio")
+menu = NodePath("../../../..")
+state_machine = NodePath("../../../../..")
+
+[node name="TutorialBox" type="VBoxContainer" parent="MenuStateMachine/Hints/Display" unique_id=2095366563]
+offset_left = 286.0
+offset_top = 25.0
+offset_right = 842.0
+offset_bottom = 464.0
+theme = SubResource("Theme_eojiu")
+
+[node name="Image" type="TextureRect" parent="MenuStateMachine/Hints/Display/TutorialBox" unique_id=356408017]
+layout_mode = 2
+
+[node name="Description" type="RichTextLabel" parent="MenuStateMachine/Hints/Display/TutorialBox" unique_id=894428878]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_following = true
+shortcut_keys_enabled = false
+script = ExtResource("30_m47lu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Hints" unique_id=863588603]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="Bestiary" type="Node" parent="MenuStateMachine" unique_id=742663810 node_paths=PackedStringArray("enemy_list", "encyclopedia", "monster_profile", "sprite", "description", "HP", "LV", "Name", "stats", "killed", "drops", "tolerances", "weaknesses", "animation")]
+script = ExtResource("71_jsfmf")
+button_glow = SubResource("StyleBoxFlat_06wc2")
+enemy_list = NodePath("Display/Encyclopedia/PanelContainer/ScrollContainer/GridContainer")
+encyclopedia = NodePath("Display/Encyclopedia")
+monster_profile = NodePath("Display/MonsterProfile")
+sprite = NodePath("Display/MonsterProfile/PortraitPanel/Sprite2D")
+description = NodePath("Display/MonsterProfile/Description")
+HP = NodePath("Display/MonsterProfile/HPValue")
+LV = NodePath("Display/MonsterProfile/LVValue")
+Name = NodePath("Display/MonsterProfile/NameValue")
+stats = NodePath("Display/MonsterProfile/StatValues")
+killed = NodePath("Display/MonsterProfile/Killed/Value")
+drops = NodePath("Display/MonsterProfile/ItemDrops")
+tolerances = NodePath("Display/MonsterProfile/ToleranceTable")
+weaknesses = NodePath("Display/MonsterProfile/WeaknessTable")
+animation = NodePath("AnimationPlayer")
+
+[node name="Display" type="Node2D" parent="MenuStateMachine/Bestiary" unique_id=1477305971]
+modulate = Color(0, 0, 0, 0)
+
+[node name="Encyclopedia" type="Control" parent="MenuStateMachine/Bestiary/Display" unique_id=1222724590]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuStateMachine/Bestiary/Display/Encyclopedia" unique_id=1644127288]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 16.0
+offset_right = 780.0
+offset_bottom = 451.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_coau3")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MenuStateMachine/Bestiary/Display/Encyclopedia/PanelContainer" unique_id=1854634621]
+layout_mode = 2
+follow_focus = true
+
+[node name="GridContainer" type="GridContainer" parent="MenuStateMachine/Bestiary/Display/Encyclopedia/PanelContainer/ScrollContainer" unique_id=1866714709]
+custom_minimum_size = Vector2(616, 0)
+layout_mode = 2
+theme = SubResource("Theme_phj2e")
+columns = 2
+
+[node name="MonsterProfile" type="Control" parent="MenuStateMachine/Bestiary/Display" unique_id=1656829586]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PortraitPanel" type="PanelContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=995675603]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 156.0
+offset_right = 267.0
+offset_bottom = 365.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_52x07")
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/PortraitPanel" unique_id=1576087280]
+position = Vector2(124, 109)
+scale = Vector2(2, 2)
+
+[node name="Description" type="RichTextLabel" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1881094772]
+z_index = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 403.0
+offset_right = 835.0
+offset_bottom = 473.0
+theme = SubResource("Theme_vyuey")
+theme_override_constants/line_separation = 0
+theme_override_constants/outline_size = 8
+bbcode_enabled = true
+text = "Bones animated with dark magic, presumably from the remnants of the curse."
+fit_content = true
+scroll_active = false
+scroll_following = true
+custom_effects = [SubResource("RichTextEffect_37m4q")]
+script = ExtResource("30_m47lu")
+
+[node name="DescriptionPanel" type="PanelContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=2015014746]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 395.0
+offset_right = 852.0
+offset_bottom = 468.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_k0c86")
+
+[node name="Name" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=773269039]
+clip_children = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 11.0
+offset_right = 113.0
+offset_bottom = 37.0
+theme = SubResource("Theme_2xk5h")
+text = "NAME_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Name" unique_id=2093708511]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Stats" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1958398624]
+clip_children = 1
+layout_mode = 0
+offset_left = 312.0
+offset_top = 123.0
+offset_right = 409.0
+offset_bottom = 149.0
+theme = SubResource("Theme_2xk5h")
+text = "STATS_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Stats" unique_id=964605850]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Attributes" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1982639203]
+clip_children = 1
+layout_mode = 0
+offset_left = 564.0
+offset_top = 123.0
+offset_right = 768.0
+offset_bottom = 149.0
+theme = SubResource("Theme_2xk5h")
+text = "ELEMENTAL_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Attributes" unique_id=53074665]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="HP" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1353254270]
+clip_children = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 93.0
+offset_right = 150.0
+offset_bottom = 125.0
+theme = SubResource("Theme_41430")
+text = "MENU_HP"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/HP" unique_id=1765546245]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="LV" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=367753548]
+clip_children = 1
+layout_mode = 0
+offset_left = 132.0
+offset_top = 93.0
+offset_right = 266.0
+offset_bottom = 125.0
+theme = SubResource("Theme_41430")
+text = "MENU_LEVEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/LV" unique_id=276882547]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="NameValue" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1848923355]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 44.0
+offset_right = 105.0
+offset_bottom = 76.0
+theme = SubResource("Theme_wwnqm")
+text = "Skeleton"
+
+[node name="LVValue" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1067221456]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 121.0
+offset_right = 172.0
+offset_bottom = 145.0
+theme = SubResource("Theme_wbbfc")
+text = "2"
+
+[node name="HPValue" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1296258943]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 121.0
+offset_right = 56.0
+offset_bottom = 145.0
+theme = SubResource("Theme_wbbfc")
+text = "15"
+
+[node name="StatValues" type="VBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=329746765]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 161.0
+offset_right = 527.0
+offset_bottom = 405.0
+
+[node name="Atk" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues" unique_id=767446125]
+layout_mode = 2
+alignment = 1
+
+[node name="StatLabel" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Atk" unique_id=1775383684]
+clip_children = 1
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = SubResource("Theme_41430")
+text = "ATK_STAT_FULL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Atk/StatLabel" unique_id=556381098]
+self_modulate = Color(1, 0.403922, 1, 1)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Value" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Atk" unique_id=2032885397]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "10"
+horizontal_alignment = 2
+
+[node name="Def" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues" unique_id=535029527]
+layout_mode = 2
+alignment = 1
+
+[node name="StatLabel" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Def" unique_id=1550661798]
+clip_children = 1
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = SubResource("Theme_41430")
+text = "DEF_STAT_FULL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Def/StatLabel" unique_id=582869350]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_ol4uy")
+
+[node name="Value" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Def" unique_id=156677958]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "10"
+horizontal_alignment = 2
+
+[node name="Mind" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues" unique_id=1591012293]
+layout_mode = 2
+alignment = 1
+
+[node name="StatLabel" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Mind" unique_id=1666319976]
+clip_children = 1
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = SubResource("Theme_41430")
+text = "MND_STAT_FULL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Mind/StatLabel" unique_id=87550336]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Value" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Mind" unique_id=1835997558]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "10"
+horizontal_alignment = 2
+
+[node name="Exp" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues" unique_id=887186061]
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+alignment = 1
+
+[node name="StatLabel" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Exp" unique_id=339979148]
+clip_children = 1
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = SubResource("Theme_41430")
+text = "MENU_EXP"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Exp/StatLabel" unique_id=536238904]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Value" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/StatValues/Exp" unique_id=1019782528]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "10"
+horizontal_alignment = 2
+
+[node name="Tolerances" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1266012091]
+clip_children = 1
+layout_mode = 0
+offset_left = 564.0
+offset_top = 159.0
+offset_right = 698.0
+offset_bottom = 191.0
+theme = SubResource("Theme_41430")
+text = "TOLERANCES_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Tolerances" unique_id=1333813469]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Weaknesses" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=773249648]
+clip_children = 1
+layout_mode = 0
+offset_left = 564.0
+offset_top = 232.0
+offset_right = 718.0
+offset_bottom = 264.0
+theme = SubResource("Theme_41430")
+text = "WEAKNESSES_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Weaknesses" unique_id=1510311346]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Drops" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=924536098]
+clip_children = 1
+layout_mode = 0
+offset_left = 309.0
+offset_top = 11.0
+offset_right = 406.0
+offset_bottom = 37.0
+theme = SubResource("Theme_2xk5h")
+text = "DROPS_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Drops" unique_id=1001288462]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="ItemDrops" type="VBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=372473544]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 40.0
+offset_right = 648.0
+offset_bottom = 108.0
+
+[node name="Common" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops" unique_id=399543508]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops/Common" unique_id=1831219422]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("73_b0muq")
+
+[node name="NameValue" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops/Common" unique_id=1726772657]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme = SubResource("Theme_wwnqm")
+text = "Meat Strip"
+
+[node name="DropRate" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops/Common" unique_id=1194555112]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "2.6%"
+horizontal_alignment = 2
+
+[node name="Rare" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops" unique_id=561930570]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops/Rare" unique_id=680529044]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("74_u2uhr")
+
+[node name="NameValue" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops/Rare" unique_id=568168058]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme = SubResource("Theme_wwnqm")
+text = "Uncurse"
+
+[node name="DropRate" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/ItemDrops/Rare" unique_id=373462334]
+custom_minimum_size = Vector2(90, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "2.8%"
+horizontal_alignment = 2
+
+[node name="Killed" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1549042955]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 0
+offset_left = 564.0
+offset_top = 305.0
+offset_right = 816.0
+offset_bottom = 405.0
+alignment = 1
+
+[node name="StatLabel" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Killed" unique_id=531419336]
+clip_children = 1
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme = SubResource("Theme_41430")
+text = "KILLED_LABEL"
+
+[node name="TextureRect" type="TextureRect" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Killed/StatLabel" unique_id=1437078914]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+texture = SubResource("GradientTexture2D_glct2")
+
+[node name="Value" type="Label" parent="MenuStateMachine/Bestiary/Display/MonsterProfile/Killed" unique_id=2088982670]
+custom_minimum_size = Vector2(128, 32)
+layout_mode = 2
+theme = SubResource("Theme_wbbfc")
+text = "0"
+horizontal_alignment = 2
+
+[node name="ToleranceTable" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=1745218423]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 188.0
+offset_right = 606.0
+offset_bottom = 228.0
+
+[node name="WeaknessTable" type="HBoxContainer" parent="MenuStateMachine/Bestiary/Display/MonsterProfile" unique_id=271608490]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 268.0
+offset_right = 606.0
+offset_bottom = 308.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MenuStateMachine/Bestiary" unique_id=1401686858]
+libraries/ = SubResource("AnimationLibrary_xuig2")
+speed_scale = 1.2
+
+[node name="PolyphonicMenuAudio" type="AudioStreamPlayer" parent="." unique_id=497622641]
+volume_db = -80.0
+max_polyphony = 5
+bus = &"SFX"
+script = ExtResource("7_6qbgg")
+audio_library = SubResource("Resource_qfoex")
+
+[node name="OpenMenuAudio" type="AudioStreamPlayer" parent="." unique_id=1775062570]
+volume_db = -10.0
+bus = &"SFX"
+script = ExtResource("7_6qbgg")
+audio_library = SubResource("Resource_dt3v6")
+
+[node name="ResetTimer" type="Timer" parent="." unique_id=925123246]
+one_shot = true
+
+[connection signal="timeout" from="MenuStateMachine/Equip/Display/EquipScroll/EquipList/GlowTimer" to="MenuStateMachine/Equip/Display/EquipScroll/EquipList" method="_on_glow_timer_timeout"]
+[connection signal="pressed" from="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/Yes" to="MenuStateMachine/Combine/Display/PanelContainer/Menu" method="_on_yes_pressed"]
+[connection signal="pressed" from="MenuStateMachine/Combine/Display/ConfirmPanel/LabelAndButtons/ConfirmOptions/Options/No" to="MenuStateMachine/Combine/Display/PanelContainer/Menu" method="_on_no_pressed"]
+[connection signal="timeout" from="ResetTimer" to="." method="_on_reset_timer_timeout"]
